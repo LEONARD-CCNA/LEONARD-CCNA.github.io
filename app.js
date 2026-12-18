@@ -88,11 +88,42 @@ function showFallback() {
   reposEl.appendChild(msg);
 }
 
-async function loadRepos() {
+const CACHE_KEY = "gh-repos-cache";
+const CACHE_MS = 60 * 60 * 1000; // 1 hour
+
+function readCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CACHE_KEY));
+    if (c && Date.now() - c.time < CACHE_MS) return c.data;
+  } catch (_) {}
+  return null;
+}
+
+function writeCache(data) {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ time: Date.now(), data })); } catch (_) {}
+}
+
+async function fetchRepos() {
+  const cached = readCache();
+  if (cached) return cached;
   try {
     const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=pushed`);
     if (!res.ok) throw new Error(`GitHub API ${res.status}`);
     const data = await res.json();
+    writeCache(data);
+    return data;
+  } catch (err) {
+    // Rate-limited or offline: fall back to the snapshot bundled with the site.
+    console.warn("GitHub API unavailable, using repos.json snapshot:", err.message);
+    const res = await fetch("repos.json");
+    if (!res.ok) throw new Error("No snapshot available");
+    return res.json();
+  }
+}
+
+async function loadRepos() {
+  try {
+    const data = await fetchRepos();
     allRepos = data.filter((r) => !r.fork && !HIDDEN_REPOS.includes(r.name));
     document.getElementById("stat-repos").textContent = allRepos.length;
     renderFilters();
