@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=17" />
 
   <script type="application/ld+json">
   {
@@ -89,7 +89,7 @@
     <section class="wrap section" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p>Eight projects that show how I work. Each links to its code.</p>
+        <p>Nine projects that show how I work. Each links to its code.</p>
       </div>
 
       <article class="case">
@@ -177,6 +177,28 @@
           <p class="stack">Python, PowerShell, GitHub Actions</p>
           <a href="https://github.com/LEONARD-CCNA/endpoint-health" target="_blank" rel="noopener">Read the code</a>
           <a href="https://leonard-ccna.github.io/endpoint-health/fleet-report.html" target="_blank" rel="noopener">See an example office report</a>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-meta">
+          <p class="case-year">2026</p>
+          <p>IT support tool</p>
+          <p>Solo</p>
+        </div>
+        <div class="case-body">
+          <h3>onboard-offboard, staff accounts that follow the HR list</h3>
+          <p>Reads the staff list HR already exports and a short access policy, then works out who has started, who has changed role and who has left. New starters get an account and the right groups, people who move lose their old access, and leavers are locked out, their sessions ended and their home folder archived. It works on Linux accounts directly and writes a reviewed PowerShell script for Active Directory.</p>
+          <ul class="findings">
+            <li>It refuses rather than guesses: a cut-off staff list, an unknown department, a new admin grant or a deletion all stop the run until a person approves.</li>
+            <li>Commands run without a shell and names are checked first, so a staff name can't inject a command. Passwords never appear in a plan, report or log.</li>
+            <li>61 tests, and on every push CI creates, moves, disables, deletes and rehires real accounts on an Ubuntu machine over four simulated working days.</li>
+          </ul>
+        </div>
+        <div class="case-side">
+          <p class="stack">Python, PowerShell, Active Directory, Linux</p>
+          <a href="https://github.com/LEONARD-CCNA/onboard-offboard" target="_blank" rel="noopener">Read the code</a>
+          <a href="https://leonard-ccna.github.io/onboard-offboard/sample-plan.html" target="_blank" rel="noopener">See an example plan</a>
         </div>
       </article>
 
@@ -350,6 +372,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=16"></script>
+  <script src="app.js?v=17"></script>
 </body>
 </html>

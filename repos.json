@@ -1,5 +1,15 @@
 [
   {
+    "name": "onboard-offboard",
+    "html_url": "https://github.com/LEONARD-CCNA/onboard-offboard",
+    "pushed_at": "2026-12-18T17:54:00Z",
+    "description": "Creates, changes and removes staff accounts from the HR staff list and an access policy: starters, role changes and leavers on Linux, or a reviewed PowerShell script for Active Directory. Every step is logged.",
+    "language": "Python",
+    "homepage": "https://leonard-ccna.github.io/onboard-offboard/sample-plan.html",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
     "name": "endpoint-health",
     "html_url": "https://github.com/LEONARD-CCNA/endpoint-health",
     "pushed_at": "2026-12-18T15:40:00Z",
