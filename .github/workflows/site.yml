@@ -1,0 +1,22 @@
+name: site
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Pages are up to date with tools/content.py
+        run: |
+          python tools/build.py
+          git diff --exit-code -- index.html 404.html projects/
+      - name: Links, images and ids
+        run: python tools/check.py

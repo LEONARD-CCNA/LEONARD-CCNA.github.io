@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support chatbot: A customer support chatbot | Leonard Kiprotich</title>
+  <meta name="description" content="A web chat that answers booking, pricing and refund questions for a small service business." />
+  <meta name="author" content="Leonard Kiprotich" />
+  <link rel="canonical" href="https://leonard-ccna.github.io/projects/support-chatbot/" />
+  <meta name="theme-color" content="#0E1A2E" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Support chatbot: A customer support chatbot | Leonard Kiprotich" />
+  <meta property="og:description" content="A web chat that answers booking, pricing and refund questions for a small service business." />
+  <meta property="og:url" content="https://leonard-ccna.github.io/projects/support-chatbot/" />
+  <meta property="og:image" content="https://leonard-ccna.github.io/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/css/site.css?v=cca8a495ba" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="Leonard Kiprotich, home"><span class="wordmark-led" aria-hidden="true"></span>Leonard Kiprotich</a>
+      <nav aria-label="Sections">
+        <a href="/#network">Network</a>
+        <a href="/#work">Projects</a>
+        <a class="nav-optional" href="/#learning">Learning</a>
+        <a class="nav-optional" href="/#certificates">Certificates</a>
+        <a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <article>
+      <header class="project-hero wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Support chatbot</span></nav>
+        <p class="project-kind"><span class="tag">VLAN 50, Apps and web</span> Web app</p>
+        <h1>Support chatbot</h1>
+        <p class="project-title">A customer support chatbot</p>
+        <p class="project-lede">A support assistant for a small service business. It answers questions about bookings, pricing, refunds and consultations through a simple web chat, and it can take a booking when a customer types a date.</p>
+        <div class="actions"><a class="button button-primary" href="https://github.com/LEONARD-CCNA/JAVASCRIPT" target="_blank" rel="noopener">Read the code</a></div>
+        <dl class="facts"><div><dt>Year</dt><dd>2024</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Built with</dt><dd>Node.js, Express, JavaScript</dd></div><div><dt>Proof</dt><dd>Small JSON API another front end can reuse</dd></div></dl>
+      </header>
+      <div class="wrap project-body">
+        <section class="detail"><h2>The problem</h2><div class="detail-body prose"><p>Most questions a small business gets are the same ten questions. Answering them instantly frees people for the ones that need a person.</p></div></section><section class="detail"><h2>What it does</h2><div class="detail-body"><ul class="ticks"><li>Whole-word matching, so &quot;hi&quot; doesn&#x27;t fire inside words like &quot;this&quot; or &quot;shipping&quot;.</li><li>A booking flow that picks up a date written as YYYY-MM-DD.</li><li>Replies are rendered as plain text, so nothing a user types can run as code on the page.</li></ul></div></section><section class="detail"><h2>The API</h2><div class="detail-body"><pre class="sample" tabindex="0"><code>POST /message
+{ &quot;message&quot;: &quot;I want to book on 2026-12-24&quot; }
+
+{ &quot;reply&quot;: &quot;Great! I have noted your booking for 2026-12-24. ...&quot; }</code></pre></div></section>
+      </div>
+    </article>
+    <nav class="pager wrap" aria-label="More projects">
+  <a href="/projects/hikers-home/"><span>Previous</span>Hikers Home</a>
+  <a href="/#work"><span>All</span>Projects</a>
+  <a href="/projects/logsentry/"><span>Next</span>LogSentry</a>
+</nav>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Leonard Kiprotich, Nairobi. Built by hand and generated with a small Python script; the source is <a href="https://github.com/LEONARD-CCNA/LEONARD-CCNA.github.io" target="_blank" rel="noopener">on GitHub</a>.</p>
+      <p><a href="mailto:kiprotichleonard263@gmail.com">kiprotichleonard263@gmail.com</a></p>
+    </div>
+  </footer>
+  <script src="/js/site.js?v=557984430e" defer></script>
+</body>
+</html>

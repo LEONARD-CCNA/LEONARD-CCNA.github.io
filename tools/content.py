@@ -1,0 +1,633 @@
+"""Everything the site says. tools/build.py turns this into HTML.
+
+Text is plain: it is escaped when the pages are built. `backticks` become inline code.
+"""
+
+SITE = "https://leonard-ccna.github.io"
+GITHUB = "https://github.com/LEONARD-CCNA"
+LINKEDIN = "https://www.linkedin.com/in/leonardkiprotich-87664a352"
+EMAIL = "kiprotichleonard263@gmail.com"
+
+PERSON = {
+    "name": "Leonard Kiprotich",
+    "headline": "I keep systems running, make sense of data, and build software people use.",
+    "lede": (
+        "I'm Leonard Kiprotich, a developer in Nairobi with a background in IT support, "
+        "networking and data analysis. I build tools that keep small offices safe and running, "
+        "and Android and web apps that are useful in Kenya."
+    ),
+    "status": "Open to IT support, data analyst and junior developer roles",
+    "graduating": "BSc Software Development, KCA University, December 2026",
+}
+
+ABOUT = [
+    "I started on the infrastructure side. Google's IT Support Professional Certificate taught me to "
+    "troubleshoot hardware and administer systems, and at Cisco Networking Academy I completed the full "
+    "three-course CCNA series, from building small networks to enterprise routing, security and "
+    "automation. Five courses from Google's Data Analytics certificate then taught me to clean messy data, "
+    "analyse it and turn it into answers.",
+    "At KCA University I moved into software. In 2026 I gave myself a challenge: build and ship 20 apps in "
+    "three months. It taught me to scope ruthlessly, to work with Kotlin, React Native, Next.js and "
+    "Supabase, and to take an Android app through Google Play's testing process.",
+    "Now I'm turning what I studied into working tools. Each one on this page solves a real problem an "
+    "office in Nairobi has, has its own tests, and runs them on every change.",
+]
+
+# The network map groups projects into VLANs, the way an office network separates departments.
+VLANS = [
+    {"id": 10, "key": "security", "name": "Security"},
+    {"id": 20, "key": "networking", "name": "Networking"},
+    {"id": 30, "key": "it-support", "name": "IT support"},
+    {"id": 40, "key": "data", "name": "Data and ML"},
+    {"id": 50, "key": "apps", "name": "Apps and web"},
+]
+
+# Courses, with the names used on the page. Projects refer to them by key.
+COURSES = {
+    "g-security": ("Google", "IT Support: IT Security"),
+    "g-sysadmin": ("Google", "IT Support: System Administration and IT Infrastructure Services"),
+    "g-os": ("Google", "IT Support: Operating Systems"),
+    "g-networking": ("Google", "IT Support: Computer Networking"),
+    "c-itn": ("Cisco", "CCNA: Introduction to Networks"),
+    "c-srwe": ("Cisco", "CCNA: Switching, Routing and Wireless Essentials"),
+    "c-ensa": ("Cisco", "CCNA: Enterprise Networking, Security and Automation"),
+    "c-defense": ("Cisco", "Network Defense"),
+    "c-datasci": ("Cisco", "Introduction to Data Science"),
+    "k-testing": ("KCA University", "Software Testing"),
+    "k-netprog": ("KCA University", "Network Programming"),
+    "k-ai": ("KCA University", "Artificial Intelligence Programming"),
+}
+
+PROJECTS = [
+    {
+        "slug": "logsentry",
+        "repo": "logsentry",
+        "name": "LogSentry",
+        "title": "An intrusion detector for server logs",
+        "vlan": 10,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Security tool",
+        "oneliner": "Reads a Linux server's logs and reports who is attacking it, mapped to MITRE ATT&CK.",
+        "summary": (
+            "A command-line tool that reads a Linux server's SSH, firewall and web server logs and reports who "
+            "is attacking it. It finds brute force, logins that succeed after a brute force, port scans, SQL "
+            "injection and other web attacks, and sudo abuse. Each alert carries its MITRE ATT&CK technique and "
+            "the exact log lines behind it."
+        ),
+        "why": (
+            "Small servers get attacked all night, and the evidence sits in log files nobody reads. A full SIEM "
+            "is too much for a small office. LogSentry is a small, readable detector that turns a night of logs "
+            "into a short list of incidents, ranked by how worried you should be."
+        ),
+        "proof": "37 tests, CI on every push",
+        "tests": 37,
+        "ci": True,
+        "stack": ["Python standard library", "pytest", "GitHub Actions"],
+        "features": [
+            "Groups events from one source into incidents, so five failed logins in a minute raise an alert while five spread over a day don't.",
+            "Flags the most dangerous case on its own: a login that succeeds after a brute force, which means an account should be treated as compromised.",
+            "Writes a self-contained HTML report that escapes every log field, because log lines are written by the attacker.",
+            "Exits with status 2 on a critical alert, so it can run from cron and wake someone up.",
+        ],
+        "how": [
+            ("Parse", "Each log line becomes an event with a time, a kind, a source address and the original line. URL-encoded web requests are decoded first, so `%27%20OR%201=1` is seen as `' OR 1=1`."),
+            ("Group", "Events are grouped by source and split into incidents wherever there's a long gap, then each rule decides whether an incident is an attack."),
+            ("Report", "Results go to the terminal, JSON or HTML. The HTML report carries a Content Security Policy, so a request for `/search?q=<script>` shows up as text, not running code."),
+        ],
+        "sample": (
+            "$ logsentry samples --year 2026 --html report.html\n"
+            "LogSentry scanned 3 file(s), 617 events.\n"
+            "1 critical, 5 high, 4 medium, 2 low\n"
+            "\n"
+            "[CRITICAL] Successful login after brute force: 198.51.100.77  (T1078)\n"
+            "    198.51.100.77 logged in as 'deploy' (password) after 8 failures.\n"
+            "    > auth.log:67  sshd[63270]: Accepted password for deploy from 198.51.100.77\n"
+            "\n"
+            "[HIGH] SSH brute force: 203.0.113.45  (T1110.001)\n"
+            "    46 failed SSH logins in 3 minutes against 2 accounts: admin, root"
+        ),
+        "image": "logsentry",
+        "image_alt": "LogSentry's HTML report: a summary of alerts by severity, then each incident with its MITRE ATT&CK technique and log lines.",
+        "practised": [
+            ("g-security", "authentication attacks, least privilege (sudo), reading logs"),
+            ("g-sysadmin", "where Linux keeps its logs, log rotation, cron"),
+            ("c-defense", "firewall logs, port scans, security monitoring and alert severity"),
+            ("c-itn", "TCP ports and services, IPv4 and IPv6 addresses"),
+            ("k-testing", "unit tests for every rule, a sample data set with known answers, CI"),
+        ],
+        "limits": [
+            "It reads logs after the fact and doesn't block anything; pair it with a tool like fail2ban for that.",
+            "Web attack detection uses patterns, so an unusually encoded payload can get past it. A clean report means nothing obvious, not nothing happened.",
+            "Time zones aren't converted, so use logs from one server at a time.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/logsentry"), ("See a sample report", SITE + "/logsentry/sample-report.html")],
+    },
+    {
+        "slug": "lan-inventory",
+        "repo": "lan-inventory",
+        "name": "lan-inventory",
+        "title": "A network inventory and change tracker",
+        "vlan": 20,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Network tool",
+        "oneliner": "Lists every device on an office network, the services it runs and the risky ones, and what changed since last week.",
+        "summary": (
+            "Answers the first questions anyone looking after an office network has to answer: what devices are "
+            "on it, what each one runs, and which services shouldn't be there. Run it again next week and it "
+            "shows what changed, such as a new device someone plugged in or a database port that opened."
+        ),
+        "why": (
+            "You can't secure a network you haven't written down. Most small offices have no list of what's "
+            "plugged in, so a forgotten Telnet switch or an open database goes unnoticed for years. "
+            "lan-inventory makes that list in a minute, without admin rights, and keeps it up to date."
+        ),
+        "proof": "36 tests against real servers, CI on every push",
+        "tests": 36,
+        "ci": True,
+        "stack": ["Python", "asyncio", "sockets", "GitHub Actions"],
+        "features": [
+            "Finds devices with plain TCP connections, no admin rights needed. A refused connection still proves a device is there, and the ARP table catches devices whose firewall drops everything.",
+            "Reads service greetings to spot SSH on unusual ports, and flags Telnet, open databases, VNC and Remote Desktop with advice on fixing each one.",
+            "Compares two scans and lists new devices, opened ports and closed ports.",
+            "Refuses public addresses and oversized ranges by default, so it can't be pointed at someone else's network by mistake.",
+        ],
+        "how": [
+            ("Scan", "The target range is expanded and checked, then TCP probes run concurrently with `asyncio`, limited by a semaphore so a small office router isn't flooded."),
+            ("Identify", "The ARP table gives MAC addresses and vendors for the local segment, and service greetings identify what's listening."),
+            ("Judge and compare", "Risk rules turn open ports into findings, and the comparison with the last scan becomes a list of changes. Hostnames and banners come from the devices, so the HTML report escapes them."),
+        ],
+        "sample": (
+            "$ lan-inventory scan 192.168.10.0/24 --json week2.json --html report.html\n"
+            "192.168.10.0/24: 10 device(s) found, 27 open service(s), 29 port(s) checked per address.\n"
+            "\n"
+            "Changes since the last scan:\n"
+            "  [NEW] device 192.168.10.150 (raspberrypi.office.lan) B8:27:EB:4D:12:9A\n"
+            "  [OPENED] 192.168.10.30 (dev-vm.office.lan) port 27017 MongoDB\n"
+            "  [CLOSED] 192.168.10.2 (core-switch.office.lan) port 23 Telnet\n"
+            "\n"
+            "[HIGH] MySQL is reachable on 192.168.10.30 (dev-vm.office.lan)\n"
+            "    A database open to the whole LAN is a common source of leaks."
+        ),
+        "image": "lan-inventory",
+        "image_alt": "lan-inventory's HTML report: devices found, open services, risky findings and changes since the last scan.",
+        "practised": [
+            ("c-itn", "IPv4 subnets and CIDR, the TCP handshake (a refused connection is an RST), ARP and MAC addresses"),
+            ("c-srwe", "why ARP only sees the local segment, managing switches over SSH instead of Telnet"),
+            ("c-ensa", "securing device management, documenting the network"),
+            ("g-networking", "ports and services, DNS and reverse DNS"),
+            ("c-defense", "finding exposed services and reducing the attack surface"),
+            ("k-netprog", "sockets and concurrent connections with asyncio"),
+        ],
+        "limits": [
+            "TCP only: UDP services such as DNS, SNMP and DHCP aren't checked.",
+            "MAC addresses and vendors are only available on the scanner's own segment, because ARP doesn't cross routers.",
+            "It identifies services by port and greeting, not deep fingerprinting like Nmap. It's a quick, safe inventory, not a penetration test.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/lan-inventory"), ("See an example report", SITE + "/lan-inventory/sample-report.html")],
+    },
+    {
+        "slug": "ios-config-toolkit",
+        "repo": "ios-config-toolkit",
+        "name": "ios-config-toolkit",
+        "title": "Hardened Cisco configs from one file",
+        "vlan": 20,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Network automation",
+        "oneliner": "Describe a campus network once in YAML and get a hardened config for every Cisco router and switch, plus an auditor for old ones.",
+        "summary": (
+            "Describe a campus network once in YAML, with its VLANs, switches, routers and links, and get a "
+            "complete configuration for every Cisco device in it. The same tool audits configs that already "
+            "exist and says what is unsafe in each, with the line number and the fix."
+        ),
+        "why": (
+            "Configuring switches by hand is slow and inconsistent: one switch gets port security, the next one "
+            "doesn't, and nobody notices Telnet is still on. Generating every config from one checked file means "
+            "the whole network follows the same baseline, and auditing the old configs shows what needs fixing."
+        ),
+        "proof": "Every generated config scores 100 on its own audit; 38 tests",
+        "tests": 38,
+        "ci": True,
+        "stack": ["Python", "Jinja2", "YAML", "Cisco IOS", "GitHub Actions"],
+        "features": [
+            "Generates VLANs, trunks with a dedicated native VLAN, port security, router-on-a-stick, DHCP, OSPF, ACLs between VLANs, NAT and SSH-only management from Jinja2 templates.",
+            "Checks the site file before building: overlapping subnets, gateways outside their subnet, a port used twice, duplicate OSPF router IDs, unreachable default routes.",
+            "Passwords never live in the site file. They come from the environment, or placeholders are written for you to fill in.",
+            "Audits existing configs against the same baseline. Two deliberately weak legacy configs score 0.",
+        ],
+        "how": [
+            ("Check", "The YAML site file is validated as a whole network: addressing, links, VLAN membership and routing all have to agree before anything is built."),
+            ("Build", "Jinja2 templates turn each device into a full IOS configuration, ready to paste into a router, a switch or Packet Tracer."),
+            ("Audit", "Every generated config is audited as it's written, so the build itself proves the result meets the baseline."),
+        ],
+        "sample": (
+            "$ ios-toolkit check examples/campus.yaml\n"
+            "$ ios-toolkit build examples/campus.yaml --out configs/ --placeholders\n"
+            "Wrote configs/R1.txt  (audit 100/100)\n"
+            "Wrote configs/R2.txt  (audit 100/100)\n"
+            "Wrote configs/DIST-SW1.txt  (audit 100/100)\n"
+            "Wrote configs/ACC-SW1.txt  (audit 100/100)\n"
+            "\n"
+            "$ ios-toolkit audit examples/legacy/*.txt --html audit.html"
+        ),
+        "image": "ios-config-toolkit",
+        "image_alt": "The audit report for two legacy Cisco configs, listing each unsafe setting with its line number and the fix.",
+        "practised": [
+            ("c-itn", "subnetting, wildcard masks, device basics, SSH configuration"),
+            ("c-srwe", "VLANs, trunks, the native VLAN, router-on-a-stick, DHCPv4, port security, PortFast and BPDU Guard"),
+            ("c-ensa", "single-area OSPF, ACLs, NAT, configuration management with templates"),
+            ("c-defense", "device hardening, management plane security, SNMP and logging"),
+            ("k-testing", "validation tests and a generate-then-audit property test"),
+        ],
+        "limits": [
+            "IPv4 only, single-area OSPF, and Layer 2 access switches with routing on routers. Multilayer switching isn't generated yet.",
+            "The auditor reads configs as text. It doesn't log in to devices or check that a running network matches the plan.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/ios-config-toolkit"), ("See a sample audit", SITE + "/ios-config-toolkit/sample-audit.html")],
+    },
+    {
+        "slug": "endpoint-health",
+        "repo": "endpoint-health",
+        "name": "endpoint-health",
+        "title": "A health and security check for every PC in an office",
+        "vlan": 30,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "IT support tool",
+        "oneliner": "Checks Windows and Linux machines for the problems IT support gets called about, and combines them into one office report.",
+        "summary": (
+            "Checks a Windows or Linux machine for the problems IT support gets called about and the security "
+            "gaps to close first: a full disk, missing updates, a firewall that's off, old antivirus definitions, "
+            "an unencrypted laptop, Telnet-era remote access, too many admins. Every finding says how to fix it. "
+            "Run it on each machine and it combines them into one office-wide report."
+        ),
+        "why": (
+            "In a small office, IT support usually finds out a disk is full or a laptop is unencrypted when "
+            "something has already gone wrong. endpoint-health checks every machine the same way, every day, "
+            "and puts the riskiest machines at the top of one report."
+        ),
+        "proof": "89 tests, and CI runs it for real on Ubuntu and Windows Server",
+        "tests": 89,
+        "ci": True,
+        "stack": ["Python", "PowerShell", "GitHub Actions"],
+        "features": [
+            "A PowerShell collector reads Defender, BitLocker, firewall profiles, updates, RDP and SMBv1 on Windows. The Linux collector reads /proc, apt or dnf, ufw, LUKS and sshd_config the way sshd itself does.",
+            "Anything it can't read without admin rights is reported as unknown, with how to include it, never guessed.",
+            "Each finding comes with the fix for that operating system.",
+            "The fleet report ranks machines by risk and lists the most common problems across the office.",
+        ],
+        "how": [
+            ("Collect", "Collectors gather facts and nothing else. On Windows, one PowerShell run prints JSON, and each block is wrapped on its own, so one that needs admin rights fails alone."),
+            ("Normalise", "Facts have the same shape on both systems. A missing value means couldn't read, never no."),
+            ("Check", "Checks compare facts with limits you can change in a small file, and write findings with fixes. Keeping these apart is what makes the fleet report possible and lets every check be tested without a real machine."),
+        ],
+        "sample": (
+            "$ endpoint-health check\n"
+            "fileserver  Ubuntu 22.04.4 LTS\n"
+            "At risk\n"
+            "\n"
+            "FAIL    UPD-01  Pending updates\n"
+            "                14 security updates waiting, 31 in total.\n"
+            "                Fix: Install them with 'sudo apt update && sudo apt upgrade'.\n"
+            "FAIL    SSH-01  SSH root login\n"
+            "                PermitRootLogin is yes, so root can log in over SSH directly.\n"
+            "WARN    STG-01  Free space on /srv\n"
+            "                224 GB free of 1863 GB (12%)."
+        ),
+        "image": "endpoint-health",
+        "image_alt": "The office-wide report from endpoint-health: machines ranked by risk, and the most common problems across the office.",
+        "practised": [
+            ("g-os", "Windows and Linux internals: /proc, the registry, services, package managers"),
+            ("g-sysadmin", "scheduled tasks, local admin rights, checking a fleet of machines from one place"),
+            ("g-security", "firewalls, disk encryption, antivirus, least privilege, patching"),
+            ("c-defense", "hardening endpoints, attack surface (RDP, SMBv1, SSH), trustworthy logs and clocks"),
+            ("k-testing", "test doubles for the operating system, boundary tests for every limit, CI on two operating systems"),
+        ],
+        "limits": [
+            "Windows and Linux only; macOS isn't supported yet.",
+            "On Windows it reports when updates were last installed, not how many are waiting, because counting them means asking Windows Update online.",
+            "It reports problems and how to fix them; it doesn't fix anything itself.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/endpoint-health"), ("See an example office report", SITE + "/endpoint-health/fleet-report.html")],
+    },
+    {
+        "slug": "onboard-offboard",
+        "repo": "onboard-offboard",
+        "name": "onboard-offboard",
+        "title": "Staff accounts that follow the HR list",
+        "vlan": 30,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "IT support tool",
+        "oneliner": "Creates, changes and removes staff accounts from HR's staff list, on Linux or Active Directory, and logs every step.",
+        "summary": (
+            "Reads the staff list HR already exports and a short access policy, then works out who has started, "
+            "who has changed role and who has left. New starters get an account and the right groups, people who "
+            "move lose their old access, and leavers are locked out, their sessions ended and their home folder "
+            "archived. It works on Linux accounts directly and writes a reviewed PowerShell script for Active Directory."
+        ),
+        "why": (
+            "Joiners and leavers are where small offices get hurt. Someone who left months ago still has VPN "
+            "access, a new starter waits two days for a login, and a person who changed department keeps "
+            "everything they ever had. Here HR's list is the input, the policy decides access, and every step is logged."
+        ),
+        "proof": "61 tests; CI manages real accounts over four simulated days",
+        "tests": 61,
+        "ci": True,
+        "stack": ["Python", "PowerShell", "Active Directory", "Linux"],
+        "features": [
+            "It refuses rather than guesses: a cut-off staff list, an unknown department, a new admin grant or a deletion all stop the run until a person approves.",
+            "Commands run without a shell and names are checked first, so a staff name can't inject a command.",
+            "Passwords never appear in a plan, report or log. New starters get a temporary password they must change at first login.",
+            "For Active Directory it writes a PowerShell script that lists every step and changes nothing until it's run with -Apply.",
+        ],
+        "how": [
+            ("Compare", "The staff list is compared with the accounts that exist, and each person is sorted into starter, mover, leaver or unchanged."),
+            ("Plan", "The access policy turns each change into concrete steps: create, add to group, remove from group, lock, end sessions, archive."),
+            ("Apply", "Steps run one by one and each is logged. Planning is kept apart from doing, so the plan can be reviewed and tested."),
+        ],
+        "sample": (
+            "$ staffctl check staff.csv --policy policy.toml\n"
+            "$ sudo staffctl plan staff.csv --policy policy.toml --linux\n"
+            "$ sudo staffctl apply staff.csv --policy policy.toml --yes\n"
+            "\n"
+            "$ staffctl script staff.csv --policy policy.toml --state directory.json --out changes.ps1\n"
+            "PS> .\\changes.ps1           # lists every step, changes nothing\n"
+            "PS> .\\changes.ps1 -Apply    # makes the changes and logs each step"
+        ),
+        "image": "onboard-offboard",
+        "image_alt": "An onboarding plan: starters, movers and leavers, with every account change listed for review.",
+        "practised": [
+            ("g-sysadmin", "user and group management, directory services, onboarding and offboarding"),
+            ("g-security", "least privilege, removing access on the day someone leaves, audit trails"),
+            ("g-os", "/etc/passwd, /etc/shadow, /etc/group, useradd and chage"),
+            ("c-defense", "access control, privileged accounts, logging changes"),
+            ("k-testing", "planning separated from doing so it can be tested; end-to-end tests on a real system"),
+        ],
+        "limits": [
+            "Linux local accounts and Active Directory only. Microsoft 365 licences and mailboxes aren't handled.",
+            "The AD script has been checked with PowerShell's parser and its preview mode, but not run against a real domain controller in CI.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/onboard-offboard"), ("See an example plan", SITE + "/onboard-offboard/sample-plan.html")],
+    },
+    {
+        "slug": "snapback",
+        "repo": "snapback",
+        "name": "snapback",
+        "title": "Encrypted backups you can prove will restore",
+        "vlan": 30,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "IT support tool",
+        "oneliner": "Encrypted, deduplicated backups for Windows and Linux, with checked restores and recovery from ransomware.",
+        "summary": (
+            "Backs up an office's file share and laptops to a USB drive, second disk or network share. Every "
+            "backup is a full snapshot, but only changed data is stored, and everything is encrypted before it's "
+            "written. A retention policy keeps 7 daily, 4 weekly and 6 monthly copies, and a report flags any "
+            "machine that has stopped backing up."
+        ),
+        "why": (
+            "Most small offices find out whether their backups work on the day they need them. The external disk "
+            "turns out to be weeks old, or ransomware has already encrypted its only copy. snapback makes copies "
+            "cheap, keeps old versions so you can go back to before the problem started, and checks they can really be restored."
+        ),
+        "proof": "69 tests; CI restores from simulated ransomware on Ubuntu and Windows",
+        "tests": 69,
+        "ci": True,
+        "stack": ["Python", "AES-256-GCM", "Windows and Linux"],
+        "features": [
+            "Data is cut into chunks named by a keyed hash, so a file stored twice costs nothing and a stolen backup drive reveals nothing.",
+            "Restores are checked against the checksum taken at backup time and never write outside the target, even from a tampered snapshot.",
+            "One folder can be put back in place after ransomware, from the last snapshot before the attack.",
+            "Nothing is half-written: an interrupted backup leaves the repository exactly as it was.",
+        ],
+        "how": [
+            ("Chunk", "Files are cut into chunks of up to 1 MiB, each named by an HMAC-SHA256 of its contents, so a chunk already stored is never stored twice."),
+            ("Encrypt", "A random master key, unlocked by the passphrase through scrypt, encrypts every chunk with AES-256-GCM and binds it to its name, so any change to the backup is detected."),
+            ("Verify", "`snapback check` reads back every chunk or a sample, and the report shows the last check, stale machines and skipped files."),
+        ],
+        "sample": (
+            "$ snapback init -r /mnt/backup-disk/office\n"
+            "$ snapback backup -r /mnt/backup-disk/office /srv/share\n"
+            "$ snapback snapshots -r /mnt/backup-disk/office\n"
+            "$ snapback restore -r /mnt/backup-disk/office latest --target /tmp/restored\n"
+            "$ snapback check -r /mnt/backup-disk/office --read-data\n"
+            "$ snapback report -r /mnt/backup-disk/office --html report.html"
+        ),
+        "image": "snapback",
+        "image_alt": "snapback's backup report: status for each machine, how much is stored, and the snapshots kept by the retention policy.",
+        "practised": [
+            ("g-sysadmin", "backup and recovery planning, the 3-2-1 rule, scheduled tasks, testing restores"),
+            ("g-security", "AES, HMAC and password hashing (scrypt), protecting data at rest"),
+            ("g-os", "file systems, permissions, links and junctions on Linux and Windows"),
+            ("c-defense", "cryptography, data integrity and recovering from ransomware"),
+            ("k-testing", "unit tests plus end-to-end runs on real Windows and Linux machines"),
+        ],
+        "limits": [
+            "Files open in another program on Windows, like an Outlook mailbox, may be skipped, because there's no Volume Shadow Copy support.",
+            "Windows permissions and Linux owners aren't saved; contents, folders, timestamps and basic permissions are.",
+            "The repository has to be a folder. For an off-site copy, sync that folder, which is already encrypted.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/snapback"), ("See an example report", SITE + "/snapback/sample-report.html")],
+    },
+    {
+        "slug": "food-price-forecasting",
+        "repo": "ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3",
+        "name": "Food price forecasting",
+        "title": "Forecasting Kenyan food prices from fuel prices",
+        "vlan": 40,
+        "year": 2026,
+        "team": "Team of five",
+        "kind": "Machine learning",
+        "oneliner": "Three models written from scratch in Common Lisp to forecast Nairobi maize, cooking oil and bread prices.",
+        "summary": (
+            "Can fuel prices, inflation and the shilling's exchange rate predict what maize, cooking oil and bread "
+            "will cost next month? Our group took 78 months of real Nairobi market data from the World Food "
+            "Programme and the World Bank, and built three models with no machine-learning libraries at all: "
+            "ridge regression, a 200-tree random forest and an LSTM neural network, all written from scratch in Common Lisp."
+        ),
+        "why": (
+            "When fuel prices rise in Kenya, food prices follow, but how closely and how fast? It's a question "
+            "that matters to every household budget, and a good test of whether machine learning can beat the "
+            "simplest forecast of all: same as last month."
+        ),
+        "proof": "Evaluated with walk-forward validation on real data",
+        "tests": None,
+        "ci": False,
+        "stack": ["Common Lisp", "SBCL", "time-series feature engineering"],
+        "features": [
+            "Every component written from scratch: a CSV parser, time-series assembly, feature engineering, three models and the evaluation.",
+            "Evaluated with walk-forward validation, the way a forecaster would really be used: retrain every month, predict the next.",
+            "The random forest beat the same-as-last-month baseline for maize and bread. Linear regression won for cooking oil.",
+            "The exchange rate and consumer prices carried more signal than diesel on its own, a finding we reported honestly rather than forcing the original hypothesis.",
+        ],
+        "how": [
+            ("Data", "WFP market prices and World Bank exchange rate and inflation series, July 2014 to December 2020, with gaps filled by linear interpolation."),
+            ("Features", "19 features a month: fuel prices and their lags, a fuel index, inflation, the exchange rate, earlier prices and the season."),
+            ("Models", "Ridge regression solved with Gaussian elimination, a random forest of CART trees, and an LSTM with hand-derived backpropagation and the Adam optimiser."),
+        ],
+        "sample": (
+            "Walk-forward results, Oct 2019 to Dec 2020 (RMSE in KES)\n"
+            "\n"
+            "Maize (1 kg)           naive 4.22   random forest 3.91\n"
+            "Vegetable oil (1 L)    naive 12.75  linear regression 11.03\n"
+            "Bread (400 g)          naive 0.89   LSTM 0.80"
+        ),
+        "image": None,
+        "image_alt": "",
+        "practised": [
+            ("k-ai", "regression, decision trees, ensembles and recurrent neural networks, built from first principles"),
+        ],
+        "limits": [
+            "Only 60 training months, so simple models are the most consistent and the gains over the baseline are modest.",
+            "The test window includes the COVID-19 shock, a period the training years never saw.",
+        ],
+        "links": [("Read the code and results", "https://github.com/LEONARD-CCNA/ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3")],
+    },
+    {
+        "slug": "hikers-home",
+        "repo": "Hikers-tv-update-",
+        "name": "Hikers Home",
+        "title": "A launcher for my smart TV",
+        "vlan": 50,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Android TV app",
+        "oneliner": "A fast, remote-friendly home screen for my Android TV, built in Kotlin with Compose for TV.",
+        "summary": (
+            "The stock home screen on my Hikers Android TV was slow and cluttered, so I replaced it. Hikers Home "
+            "is a launcher built for a TV remote: a clock header, a pinned row of favourite apps, every installed "
+            "app sorted by how recently it was used, and a settings screen for themes and tile sizes."
+        ),
+        "why": (
+            "A TV is used from across the room with five buttons. Every screen had to work with arrow keys alone, "
+            "and the app I open most had to be one press away."
+        ),
+        "proof": "GitHub Actions builds an APK on every push",
+        "tests": None,
+        "ci": True,
+        "stack": ["Kotlin", "Jetpack Compose for TV", "GitHub Actions"],
+        "features": [
+            "Registers as the TV's default home screen, so it fully replaces the stock launcher.",
+            "Long-press menus to open, pin, inspect or uninstall any app, all reachable with arrow keys.",
+            "Six background themes and adjustable tile sizes.",
+            "GitHub Actions builds a fresh APK on every push, installed on the TV over the network with ADB.",
+        ],
+        "how": [
+            ("Data", "A repository class lists installed apps, loads their icons and reads usage stats once Usage Access is granted."),
+            ("Screens", "Compose for TV screens for home and settings, with focus animations designed for a remote."),
+            ("Ship", "CI builds the APK; `adb connect` and `adb install` put it on the TV."),
+        ],
+        "sample": (
+            "$ adb connect 192.168.1.40:5555\n"
+            "$ adb install -r app-debug.apk\n"
+            "Success"
+        ),
+        "image": None,
+        "image_alt": "",
+        "practised": [],
+        "limits": [],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/Hikers-tv-update-")],
+    },
+    {
+        "slug": "support-chatbot",
+        "repo": "JAVASCRIPT",
+        "name": "Support chatbot",
+        "title": "A customer support chatbot",
+        "vlan": 50,
+        "year": 2024,
+        "team": "Solo",
+        "kind": "Web app",
+        "oneliner": "A web chat that answers booking, pricing and refund questions for a small service business.",
+        "summary": (
+            "A support assistant for a small service business. It answers questions about bookings, pricing, "
+            "refunds and consultations through a simple web chat, and it can take a booking when a customer types a date."
+        ),
+        "why": (
+            "Most questions a small business gets are the same ten questions. Answering them instantly frees "
+            "people for the ones that need a person."
+        ),
+        "proof": "Small JSON API another front end can reuse",
+        "tests": None,
+        "ci": False,
+        "stack": ["Node.js", "Express", "JavaScript"],
+        "features": [
+            "Whole-word matching, so \"hi\" doesn't fire inside words like \"this\" or \"shipping\".",
+            "A booking flow that picks up a date written as YYYY-MM-DD.",
+            "Replies are rendered as plain text, so nothing a user types can run as code on the page.",
+        ],
+        "how": [],
+        "sample": (
+            "POST /message\n"
+            "{ \"message\": \"I want to book on 2026-12-24\" }\n"
+            "\n"
+            "{ \"reply\": \"Great! I have noted your booking for 2026-12-24. ...\" }"
+        ),
+        "image": None,
+        "image_alt": "",
+        "practised": [],
+        "limits": [],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/JAVASCRIPT")],
+    },
+]
+
+# Earlier work: listed on the home page and the map, linking straight to GitHub.
+EARLIER = [
+    {"slug": "acilah", "name": "ACILAH", "vlan": 50, "year": 2024, "stack": "Python, Django",
+     "oneliner": "Django web app for an SDG research and innovation programme: research documents, innovation projects and team messages.",
+     "url": "https://github.com/LEONARD-CCNA/ACILAH"},
+    {"slug": "first-portfolio", "name": "My first portfolio site", "vlan": 50, "year": 2025, "stack": "HTML, CSS, JavaScript",
+     "oneliner": "Data-analysis labs, dashboards and Cisco certificates, on GitHub Pages.",
+     "url": "https://leonard-ccna.github.io/MY-WEBSITE/"},
+    {"slug": "mysql-labs", "name": "MySQL labs", "vlan": 40, "year": 2025, "stack": "SQL, MySQL",
+     "oneliner": "SQL labs: joins, ordering and limiting, and a successful-movies case study.",
+     "url": "https://github.com/LEONARD-CCNA/MYSQL-"},
+    {"slug": "data-science-labs", "name": "Data science labs", "vlan": 40, "year": 2025, "stack": "Spreadsheets",
+     "oneliner": "Labs from Cisco's Introduction to Data Science: pivot tables, pivot charts and an ice cream shop sales case study.",
+     "url": "https://github.com/LEONARD-CCNA/Data-Science-projects", "courses": ["c-datasci"]},
+    {"slug": "git-assignment", "name": "Git and GitHub assignment", "vlan": 50, "year": 2025, "stack": "Git",
+     "oneliner": "KCA University assignment: committing and pushing files from Git Bash.",
+     "url": "https://github.com/LEONARD-CCNA/assignment-one"},
+]
+
+SKILLS = [
+    ("IT support and networking", [
+        "Hardware and software troubleshooting", "Windows and Linux administration",
+        "Routing, switching, VLANs and wireless", "OSPF, access control lists and NAT",
+        "Firewalls, network defense and security monitoring", "Backups, accounts and endpoint security",
+    ]),
+    ("Data analysis", [
+        "Python and pandas", "SQL and MySQL", "Spreadsheets and pivot tables",
+        "Cleaning, visualising and reporting on data", "Time-series forecasting",
+    ]),
+    ("Software development", [
+        "Python, PowerShell and Bash", "Kotlin and Jetpack Compose", "React Native, Expo and Next.js",
+        "Django, Node.js and Express", "Supabase, Git and GitHub Actions", "Automated testing with pytest",
+    ]),
+]
+
+EDUCATION = [
+    ("2024 to 2026", "BSc Software Development", "KCA University, Nairobi. Graduating December 2026."),
+    ("2024 to 2025", "Cisco Networking Academy",
+     "The full CCNA course series, plus Network Defense, Data Analytics Essentials and Introduction to Data Science."),
+    ("2025", "Google certificates on Coursera",
+     "The IT Support Professional Certificate (five courses) and five courses from the Data Analytics certificate."),
+]
+
+CERTS = [
+    ("IT Support Professional Certificate", "Google", "Mar 2025", "Coursera", "https://www.coursera.org/account/accomplishments/specialization/DDW7SWI1TB9B"),
+    ("Analyze Data to Answer Questions", "Google", "Mar 2025", "Coursera", "https://www.coursera.org/account/accomplishments/verify/6FQDKAU11J5G"),
+    ("Process Data from Dirty to Clean", "Google", "Mar 2025", "Coursera", "https://www.coursera.org/account/accomplishments/verify/99TM055YBIGQ"),
+    ("Prepare Data for Exploration", "Google", "Mar 2025", "Coursera", "https://www.coursera.org/account/accomplishments/verify/TUYE5K74UL9J"),
+    ("Ask Questions to Make Data-Driven Decisions", "Google", "Mar 2025", "Coursera", "https://www.coursera.org/account/accomplishments/verify/V3SP2K81UGX6"),
+    ("Foundations: Data, Data, Everywhere", "Google", "Feb 2025", "Coursera", "https://www.coursera.org/account/accomplishments/verify/MBXH78YZAJ71"),
+    ("CCNA: Enterprise Networking, Security, and Automation", "Cisco", "Feb 2025", "Credly", "https://www.credly.com/badges/14f32e15-cd85-41e5-8b9c-d3753cf3e707"),
+    ("Introduction to Data Science", "Cisco", "Feb 2025", "Credly", "https://www.credly.com/badges/ee9882e2-c18b-4180-bc11-309994b76c75"),
+    ("Data Analytics Essentials", "Cisco", "Feb 2025", "Credly", "https://www.credly.com/badges/c81e78db-2f69-4492-a177-ab14d61b9236"),
+    ("Network Defense", "Cisco", "Jan 2025", "Credly", "https://www.credly.com/badges/9a63eed9-8b60-4d30-bda2-5130467ac5d8"),
+    ("CCNA: Switching, Routing, and Wireless Essentials", "Cisco", "Jan 2025", "Credly", "https://www.credly.com/badges/e0c5c94e-8cfc-4fc0-a15b-712a47a3a04b"),
+    ("CCNA: Introduction to Networks", "Cisco", "Jan 2025", "Credly", "https://www.credly.com/badges/7308834e-cc89-4fea-a56f-030728fc9e5f"),
+    ("English for IT 1", "Cisco", "Jan 2025", "Credly", "https://www.credly.com/badges/1747d33c-a420-4e56-9f3a-c56e5c5a4197"),
+]

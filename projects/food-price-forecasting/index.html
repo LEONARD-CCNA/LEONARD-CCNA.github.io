@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food price forecasting: Forecasting Kenyan food prices from fuel prices | Leonard Kiprotich</title>
+  <meta name="description" content="Three models written from scratch in Common Lisp to forecast Nairobi maize, cooking oil and bread prices." />
+  <meta name="author" content="Leonard Kiprotich" />
+  <link rel="canonical" href="https://leonard-ccna.github.io/projects/food-price-forecasting/" />
+  <meta name="theme-color" content="#0E1A2E" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Food price forecasting: Forecasting Kenyan food prices from fuel prices | Leonard Kiprotich" />
+  <meta property="og:description" content="Three models written from scratch in Common Lisp to forecast Nairobi maize, cooking oil and bread prices." />
+  <meta property="og:url" content="https://leonard-ccna.github.io/projects/food-price-forecasting/" />
+  <meta property="og:image" content="https://leonard-ccna.github.io/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/css/site.css?v=cca8a495ba" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="Leonard Kiprotich, home"><span class="wordmark-led" aria-hidden="true"></span>Leonard Kiprotich</a>
+      <nav aria-label="Sections">
+        <a href="/#network">Network</a>
+        <a href="/#work">Projects</a>
+        <a class="nav-optional" href="/#learning">Learning</a>
+        <a class="nav-optional" href="/#certificates">Certificates</a>
+        <a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <article>
+      <header class="project-hero wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Food price forecasting</span></nav>
+        <p class="project-kind"><span class="tag">VLAN 40, Data and ML</span> Machine learning</p>
+        <h1>Food price forecasting</h1>
+        <p class="project-title">Forecasting Kenyan food prices from fuel prices</p>
+        <p class="project-lede">Can fuel prices, inflation and the shilling&#x27;s exchange rate predict what maize, cooking oil and bread will cost next month? Our group took 78 months of real Nairobi market data from the World Food Programme and the World Bank, and built three models with no machine-learning libraries at all: ridge regression, a 200-tree random forest and an LSTM neural network, all written from scratch in Common Lisp.</p>
+        <div class="actions"><a class="button button-primary" href="https://github.com/LEONARD-CCNA/ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3" target="_blank" rel="noopener">Read the code and results</a></div>
+        <dl class="facts"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>Team of five</dd></div><div><dt>Built with</dt><dd>Common Lisp, SBCL, time-series feature engineering</dd></div><div><dt>Proof</dt><dd>Evaluated with walk-forward validation on real data</dd></div></dl>
+      </header>
+      <div class="wrap project-body">
+        <section class="detail"><h2>The problem</h2><div class="detail-body prose"><p>When fuel prices rise in Kenya, food prices follow, but how closely and how fast? It&#x27;s a question that matters to every household budget, and a good test of whether machine learning can beat the simplest forecast of all: same as last month.</p></div></section><section class="detail"><h2>What it does</h2><div class="detail-body"><ul class="ticks"><li>Every component written from scratch: a CSV parser, time-series assembly, feature engineering, three models and the evaluation.</li><li>Evaluated with walk-forward validation, the way a forecaster would really be used: retrain every month, predict the next.</li><li>The random forest beat the same-as-last-month baseline for maize and bread. Linear regression won for cooking oil.</li><li>The exchange rate and consumer prices carried more signal than diesel on its own, a finding we reported honestly rather than forcing the original hypothesis.</li></ul></div></section><section class="detail"><h2>How it works</h2><div class="detail-body"><ol class="steps"><li><h3>Data</h3><p>WFP market prices and World Bank exchange rate and inflation series, July 2014 to December 2020, with gaps filled by linear interpolation.</p></li><li><h3>Features</h3><p>19 features a month: fuel prices and their lags, a fuel index, inflation, the exchange rate, earlier prices and the season.</p></li><li><h3>Models</h3><p>Ridge regression solved with Gaussian elimination, a random forest of CART trees, and an LSTM with hand-derived backpropagation and the Adam optimiser.</p></li></ol></div></section><section class="detail"><h2>Results</h2><div class="detail-body"><pre class="sample" tabindex="0"><code>Walk-forward results, Oct 2019 to Dec 2020 (RMSE in KES)
+
+Maize (1 kg)           naive 4.22   random forest 3.91
+Vegetable oil (1 L)    naive 12.75  linear regression 11.03
+Bread (400 g)          naive 0.89   LSTM 0.80</code></pre></div></section><section class="detail"><h2>What I practised</h2><div class="detail-body">
+<table class="practised"><thead><tr><th scope="col">Course</th><th scope="col">Where it shows up</th></tr></thead><tbody><tr><th scope="row"><span class="provider">KCA University</span> Artificial Intelligence Programming</th><td>regression, decision trees, ensembles and recurrent neural networks, built from first principles</td></tr></tbody></table>
+</div></section><section class="detail"><h2>Known limits</h2><div class="detail-body"><ul class="limits"><li>Only 60 training months, so simple models are the most consistent and the gains over the baseline are modest.</li><li>The test window includes the COVID-19 shock, a period the training years never saw.</li></ul></div></section>
+      </div>
+    </article>
+    <nav class="pager wrap" aria-label="More projects">
+  <a href="/projects/snapback/"><span>Previous</span>snapback</a>
+  <a href="/#work"><span>All</span>Projects</a>
+  <a href="/projects/hikers-home/"><span>Next</span>Hikers Home</a>
+</nav>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Leonard Kiprotich, Nairobi. Built by hand and generated with a small Python script; the source is <a href="https://github.com/LEONARD-CCNA/LEONARD-CCNA.github.io" target="_blank" rel="noopener">on GitHub</a>.</p>
+      <p><a href="mailto:kiprotichleonard263@gmail.com">kiprotichleonard263@gmail.com</a></p>
+    </div>
+  </footer>
+  <script src="/js/site.js?v=557984430e" defer></script>
+</body>
+</html>

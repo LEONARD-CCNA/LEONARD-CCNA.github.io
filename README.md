@@ -1,42 +1,47 @@
-# Leonard Kiprotich — Portfolio
+# leonard-ccna.github.io
 
-Personal portfolio site for **Leonard Kiprotich (LEOKIP)**: IT support, data analytics and software development, based in Nairobi, Kenya.
+[![site](https://github.com/LEONARD-CCNA/LEONARD-CCNA.github.io/actions/workflows/site.yml/badge.svg)](https://github.com/LEONARD-CCNA/LEONARD-CCNA.github.io/actions/workflows/site.yml)
+
+The portfolio of **Leonard Kiprotich**: IT support, networking, data and software, from Nairobi, Kenya.
 
 **Live site:** https://leonard-ccna.github.io
 
-## Features
+## What's on it
 
-- Static site with no build step: plain HTML, CSS and JavaScript
-- Hand-written case studies for every featured project, plus a list of earlier projects and coursework
-- Every project on the page links to a public repository; nothing is listed before it exists on GitHub
-- Responsive down to small phones, keyboard-accessible, print-friendly
-- Open Graph preview image, structured data for search engines, and a custom 404 page
+- **A network map of my work.** Every project is a host on a VLAN, grouped by the kind of work, the way an office network separates its departments. Point at a host to see what it is; click it to open the project.
+- **A working terminal.** Try `help`, `show vlan brief`, `ping snapback`, `traceroute ios-config-toolkit` or `contact`. Pings and traceroutes send a packet across the map.
+- **A page for every project**: the problem, what it does, how it works, how to run it, which courses it puts into practice, and its known limits.
+- **Where each project comes from**: every KCA University, Cisco and Google course linked to the projects that use it.
 
-## Run locally
+## How it's built
 
-```bash
-git clone https://github.com/LEONARD-CCNA/LEONARD-CCNA.github.io.git
-cd LEONARD-CCNA.github.io
-python -m http.server 8000
-# open http://localhost:8000
+Plain HTML, CSS and JavaScript, with no framework and nothing to install for visitors. A small Python script writes the pages:
+
+```text
+tools/content.py   everything the site says: projects, courses, skills, certificates
+tools/build.py     turns it into index.html, 404.html and projects/<name>/index.html
+tools/check.py     checks every local link, image and id
+css/site.css       the design
+js/site.js         Nairobi clock, project filters, "Copy email"
+js/console.js      the network map and the terminal
 ```
 
-## Customise
+The network map is drawn as SVG links when the page is built, so it works without JavaScript; the script only adds the packets and the details on hover. On a phone it becomes a list. Everything works with the keyboard, and moving packets are switched off for anyone who has asked their system to reduce motion.
 
-| What | Where |
-|---|---|
-| Case studies | the `.case` articles in `index.html` |
-| Earlier projects and coursework | the `.repo-list` in `index.html` |
-| Colours and fonts | CSS variables at the top of `style.css` |
-| About, skills, education | `index.html` |
-| Link preview image | `assets/og.png` (1200 × 630) |
+Fonts (Archivo and IBM Plex Mono, both under the SIL Open Font License) are served from this site, trimmed to the characters and weights the pages use.
 
-## Deploy
+## Change it
 
-1. Push to a repo named `LEONARD-CCNA.github.io`.
-2. Go to **Settings → Pages**, set the source to **Deploy from a branch**, then choose **main / root**.
-3. The site goes live at `https://leonard-ccna.github.io` within a minute or two.
+```bash
+# edit tools/content.py, then:
+pip install pillow
+python tools/build.py
+python tools/check.py
+python -m http.server 8000     # open http://localhost:8000
+```
+
+CI rebuilds the pages on every push and fails if the committed HTML doesn't match `content.py`, or if any link is broken.
 
 ## License
 
-MIT
+Code: MIT. Text and photo: © Leonard Kiprotich.
