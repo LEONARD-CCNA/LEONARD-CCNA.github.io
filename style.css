@@ -172,7 +172,10 @@ a:hover { color: var(--ink); }
 .certs.dated { list-style: none; padding: 0; gap: 0; max-width: 46rem; }
 .certs.dated li { display: flex; justify-content: space-between; gap: 0.4rem 2rem; flex-wrap: wrap; padding: 0.7rem 0; border-top: 1px solid var(--rule); }
 .certs.dated li:first-child { border-top: 0; padding-top: 0; }
-.cert-src { color: var(--muted); font-size: 0.92rem; white-space: nowrap; font-variant-numeric: lining-nums; }
+.cert-detail { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.92rem; max-width: 52ch; }
+.verify { display: block; margin-top: 0.25rem; font-size: 0.92rem; }
+.cert-src { color: var(--muted); font-size: 0.92rem; white-space: nowrap; font-variant-numeric: lining-nums; text-align: right; }
+@media (max-width: 760px) { .certs.dated li { flex-direction: column; gap: 0.15rem; } .cert-src { text-align: left; } }
 
 /* Contact */
 .contact { padding-top: clamp(4rem, 10vw, 7rem); padding-bottom: clamp(4rem, 10vw, 7rem); }
