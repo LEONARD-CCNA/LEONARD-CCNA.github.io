@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=13" />
 
   <script type="application/ld+json">
   {
@@ -89,8 +89,30 @@
     <section class="wrap section" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p>Four projects that show how I work. Each links to its code.</p>
+        <p>Five projects that show how I work. Each links to its code.</p>
       </div>
+
+      <article class="case">
+        <div class="case-meta">
+          <p class="case-year">2026</p>
+          <p>Security tool</p>
+          <p>Solo</p>
+        </div>
+        <div class="case-body">
+          <h3>LogSentry, an intrusion detector for server logs</h3>
+          <p>A command-line tool that reads a Linux server's SSH, firewall and web server logs and reports who is attacking it. It finds brute force, logins that succeed after a brute force, port scans, SQL injection and other web attacks, and sudo abuse. Each alert carries its MITRE ATT&amp;CK technique and the exact log lines behind it.</p>
+          <ul class="findings">
+            <li>Groups events from one source into incidents, so five failed logins in a minute raise an alert while five spread over a day don't.</li>
+            <li>Writes a self-contained HTML report that escapes every log field, because log lines are written by the attacker.</li>
+            <li>37 tests, including a night of sample logs with seven planted attacks that must all be found and normal staff activity that must not raise anything. CI runs them on every push.</li>
+          </ul>
+        </div>
+        <div class="case-side">
+          <p class="stack">Python standard library, pytest, GitHub Actions</p>
+          <a href="https://github.com/LEONARD-CCNA/logsentry" target="_blank" rel="noopener">Read the code</a>
+          <a href="https://leonard-ccna.github.io/logsentry/sample-report.html" target="_blank" rel="noopener">See a sample report</a>
+        </div>
+      </article>
 
       <article class="case">
         <div class="case-meta">
@@ -262,6 +284,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=12"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

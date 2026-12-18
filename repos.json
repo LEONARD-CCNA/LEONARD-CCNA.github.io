@@ -1,5 +1,15 @@
 [
   {
+    "name": "logsentry",
+    "html_url": "https://github.com/LEONARD-CCNA/logsentry",
+    "pushed_at": "2026-12-18T14:40:00Z",
+    "description": "Finds SSH brute force, port scans, web attacks and sudo abuse in Linux and web server logs. MITRE ATT&CK mapping, HTML report, no dependencies.",
+    "language": "Python",
+    "homepage": null,
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
     "name": "Hikers-tv-update-",
     "html_url": "https://github.com/LEONARD-CCNA/Hikers-tv-update-",
     "pushed_at": "2026-12-18T13:01:03Z",

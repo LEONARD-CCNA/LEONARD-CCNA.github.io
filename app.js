@@ -2,7 +2,7 @@
 const GITHUB_USER = "LEONARD-CCNA";
 
 // Featured as case studies on the page, so left out of "More on GitHub".
-const FEATURED = ["ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3", "Hikers-tv-update-", "JAVASCRIPT"];
+const FEATURED = ["logsentry", "ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3", "Hikers-tv-update-", "JAVASCRIPT"];
 // The site and profile repos, plus repos that are still empty.
 const HIDDEN = ["LEONARD-CCNA", "LEONARD-CCNA.github.io", "CHATBOT", "DJANGO", "finity"];
 
