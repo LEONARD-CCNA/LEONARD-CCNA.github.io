@@ -52,7 +52,7 @@ a:hover { color: var(--ink); }
   border-bottom: 1px solid var(--rule);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.75rem; }
-.wordmark { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--ink); text-decoration: none; }
+.wordmark { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .site-header nav { display: flex; gap: clamp(0.9rem, 2.5vw, 1.75rem); }
 .site-header nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 .site-header nav a:hover { color: var(--ink); text-decoration: underline; }
@@ -204,6 +204,9 @@ a:hover { color: var(--ink); }
   .case-side { grid-column: auto; flex-direction: column; }
   .repo-list { grid-template-columns: 1fr; }
   .skills { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .nav-optional { display: none; }
 }
 @media (max-width: 420px) {
   .wordmark { font-size: 1.05rem; }
