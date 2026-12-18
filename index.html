@@ -3,114 +3,267 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leonard Kiprotich — IT Support · Data · Software</title>
-  <meta name="description" content="Leonard Kiprotich (LEOKIP) — IT support specialist, data analyst and software developer based in Nairobi, Kenya." />
+  <title>Leonard Kiprotich | IT support, data analysis and software development</title>
+  <meta name="description" content="Leonard Kiprotich is a software developer in Nairobi, Kenya, with a background in IT support and data analysis. Projects, skills, education and contact details." />
+  <meta name="author" content="Leonard Kiprotich" />
+  <link rel="canonical" href="https://leonard-ccna.github.io/" />
+  <meta name="theme-color" content="#F5F6F3" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Leonard Kiprotich | IT support, data analysis and software development" />
+  <meta property="og:description" content="Software developer in Nairobi with a background in IT support and data analysis." />
+  <meta property="og:url" content="https://leonard-ccna.github.io/" />
+  <meta property="og:image" content="https://leonard-ccna.github.io/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Leonard Kiprotich",
+    "url": "https://leonard-ccna.github.io/",
+    "image": "https://leonard-ccna.github.io/assets/leonard.jpg",
+    "jobTitle": "Software developer",
+    "email": "mailto:kiprotichleonard263@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Nairobi", "addressCountry": "KE" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "KCA University" },
+    "sameAs": [
+      "https://github.com/LEONARD-CCNA",
+      "https://www.linkedin.com/in/leonardkiprotich-87664a352"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <header class="nav">
-    <a href="#top" class="logo">LEOKIP<span class="cursor">_</span></a>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="Leonard Kiprotich, back to top">Leonard Kiprotich</a>
+      <nav aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <p class="prompt"><span class="muted">leo@nairobi:~$</span> whoami</p>
-      <h1>Leonard Kiprotich</h1>
-      <p class="roles">IT Support <span class="sep">/</span> Data Analytics <span class="sep">/</span> Software Development</p>
-      <p class="lede">I fix systems, make sense of data and ship apps. I'm a Software Development student at KCA University (graduating December 2026), based in Nairobi, Kenya.</p>
-      <div class="cta">
-        <a class="btn primary" href="#projects">See my work</a>
-        <a class="btn" href="https://github.com/LEONARD-CCNA" target="_blank" rel="noopener">GitHub ↗</a>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <h1 id="hero-title">I keep systems running, make sense of data, and build software people use.</h1>
+        <p class="hero-lede">I'm Leonard Kiprotich, a developer in Nairobi with a background in IT support and data analysis. I build Android and web apps, and I'm happiest where infrastructure, data and code meet.</p>
+        <p class="hero-status">Finishing a BSc in Software Development at KCA University in December 2026. Open to IT support, data analyst and junior developer roles.</p>
+        <div class="actions">
+          <a class="button button-primary" href="mailto:kiprotichleonard263@gmail.com">Email me</a>
+          <a class="button" href="https://github.com/LEONARD-CCNA" target="_blank" rel="noopener">GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/leonardkiprotich-87664a352" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
       </div>
-      <div class="stats" id="stats" aria-live="polite">
-        <div><strong id="stat-repos">—</strong><span>public repos</span></div>
-        <div><strong>3</strong><span>focus areas</span></div>
-        <div><strong>254</strong><span>Kenya code</span></div>
+      <figure class="portrait">
+        <img src="assets/leonard.jpg" width="640" height="800" alt="Portrait of Leonard Kiprotich" />
+        <figcaption>Nairobi, Kenya</figcaption>
+      </figure>
+    </section>
+
+    <section class="band" id="about" aria-labelledby="about-title">
+      <div class="wrap split">
+        <h2 id="about-title">About</h2>
+        <div class="prose">
+          <p>I started on the infrastructure side. Google's IT Support certificate and Cisco Networking Academy taught me to troubleshoot hardware, administer systems and design networks. Then the Google Data Analytics courses taught me to clean messy data and turn it into answers.</p>
+          <p>At KCA University I moved into software. In 2026 I gave myself a challenge: build and ship 20 apps in three months. It taught me how to scope ruthlessly, work with Kotlin, React Native, Next.js and Supabase, and take an Android app through Google Play's testing process.</p>
+          <p>I care most about technology that's useful in Kenya: civic information, local prices, M-Pesa. Most of what I build starts from a problem I or the people around me actually have.</p>
+        </div>
       </div>
     </section>
 
-    <section id="about" class="block">
-      <h2><span class="num">01</span> About</h2>
-      <div class="about-grid">
-        <p>I'm a results-driven technologist with a background in IT support and data analytics, now finishing a Bachelor's in Software Development. I like problems that sit between infrastructure and code: troubleshooting a network, automating a boring process, or turning raw data into a decision someone can act on.</p>
-        <p>Alongside coursework I build and ship mobile and web applications. This site is the home for my portfolio projects. Each one comes with a write-up of the problem, the approach and what I learned.</p>
+    <section class="wrap section" id="work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <p>Four projects that show how I work. Each links to its code.</p>
+      </div>
+
+      <article class="case">
+        <div class="case-meta">
+          <p class="case-year">2026</p>
+          <p>Machine learning</p>
+          <p>Team of five</p>
+        </div>
+        <div class="case-body">
+          <h3>Forecasting Kenyan food prices from fuel prices</h3>
+          <p>Can fuel prices, inflation and the shilling's exchange rate predict what maize, cooking oil and bread will cost next month? Our group took 78 months of real Nairobi market data from the World Food Programme and the World Bank, and built three models with no machine-learning libraries at all: ridge regression, a 200-tree random forest and an LSTM neural network, all written from scratch in Common Lisp.</p>
+          <ul class="findings">
+            <li>Evaluated with walk-forward validation, the way a forecaster would really be used: retrain every month, predict the next.</li>
+            <li>The random forest beat the naive "same as last month" baseline for maize and bread. Linear regression won for cooking oil.</li>
+            <li>The exchange rate and inflation carried more signal than diesel prices on their own, a finding we documented honestly rather than forcing the original hypothesis.</li>
+          </ul>
+        </div>
+        <div class="case-side">
+          <p class="stack">Common Lisp, SBCL, time-series feature engineering</p>
+          <a href="https://github.com/LEONARD-CCNA/ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3" target="_blank" rel="noopener">Read the code and results</a>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-meta">
+          <p class="case-year">2026</p>
+          <p>Android TV app</p>
+          <p>Solo</p>
+        </div>
+        <div class="case-body">
+          <h3>Hikers Home, a launcher for my smart TV</h3>
+          <p>The stock home screen on my Hikers Android TV was slow and cluttered, so I replaced it. Hikers Home is a launcher built for a TV remote: a clock header, a pinned row of favourite apps, every installed app sorted by how recently it was used, and a settings screen for themes and tile sizes.</p>
+          <ul class="findings">
+            <li>Registers as the TV's default home screen, so it fully replaces the stock launcher.</li>
+            <li>Long-press menus to open, pin, inspect or uninstall any app, all reachable with arrow keys.</li>
+            <li>GitHub Actions builds a fresh APK on every push, installed on the TV over the network with ADB.</li>
+          </ul>
+        </div>
+        <div class="case-side">
+          <p class="stack">Kotlin, Jetpack Compose for TV, GitHub Actions</p>
+          <a href="https://github.com/LEONARD-CCNA/Hikers-tv-update-" target="_blank" rel="noopener">Read the code</a>
+        </div>
+      </article>
+
+
+      <article class="case">
+        <div class="case-meta">
+          <p class="case-year">2024</p>
+          <p>Web app</p>
+          <p>Solo</p>
+        </div>
+        <div class="case-body">
+          <h3>A customer support chatbot</h3>
+          <p>A support assistant for a small service business. It answers questions about bookings, pricing, refunds and consultations through a simple web chat, and it can take a booking when a customer types a date.</p>
+          <ul class="findings">
+            <li>Whole-word matching, so "hi" doesn't fire inside words like "this" or "shipping".</li>
+            <li>A small JSON API that another front end could reuse.</li>
+            <li>Replies are rendered as plain text, so nothing a user types can run as code on the page.</li>
+          </ul>
+        </div>
+        <div class="case-side">
+          <p class="stack">Node.js, Express, JavaScript</p>
+          <a href="https://github.com/LEONARD-CCNA/JAVASCRIPT" target="_blank" rel="noopener">Read the code</a>
+        </div>
+      </article>
+
+      <div class="more">
+        <h3>More on GitHub</h3>
+        <p class="more-note">Loaded live from my GitHub account, newest first.</p>
+        <ul class="repo-list" id="repos" aria-live="polite">
+          <li class="repo-loading">Loading repositories…</li>
+        </ul>
       </div>
     </section>
 
-    <section id="skills" class="block">
-      <h2><span class="num">02</span> Skills</h2>
-      <div class="cards three">
-        <article class="card">
-          <h3>IT Support &amp; Systems</h3>
+    <section class="band" id="building" aria-labelledby="building-title">
+      <div class="wrap split">
+        <h2 id="building-title">Building now</h2>
+        <div>
+          <p class="prose-intro">I'm working through a series of portfolio projects, one area at a time. Each will appear above when it ships.</p>
+          <ol class="roadmap">
+            <li><strong>M-Pesa Statement Analyzer.</strong> Upload a statement and see where your money goes, processed entirely on your device.</li>
+            <li><strong>Daraja Payments Starter.</strong> A working M-Pesa STK Push integration that other developers can fork.</li>
+            <li><strong>Campus Network Lab.</strong> A full network design in Packet Tracer, with VLANs, OSPF routing and access control, documented step by step.</li>
+            <li><strong>HelpDesk Lite.</strong> A ticketing system with roles, priorities and response-time targets.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="skills" aria-labelledby="skills-title">
+      <div class="section-head">
+        <h2 id="skills-title">Skills</h2>
+      </div>
+      <div class="skills">
+        <div>
+          <h3>IT support and networking</h3>
           <ul>
-            <li>Troubleshooting &amp; help desk</li>
-            <li>System administration</li>
-            <li>Networking: LAN/WAN, VLANs, routing</li>
+            <li>Hardware and software troubleshooting</li>
+            <li>Windows and Linux administration</li>
+            <li>LAN and WAN design, VLANs, routing</li>
             <li>Network security fundamentals</li>
           </ul>
-        </article>
-        <article class="card">
-          <h3>Data Analytics</h3>
+        </div>
+        <div>
+          <h3>Data analysis</h3>
           <ul>
-            <li>Python (pandas, matplotlib)</li>
-            <li>SQL / MySQL</li>
-            <li>Data cleaning &amp; preparation</li>
-            <li>Visualization &amp; reporting</li>
+            <li>Python and pandas</li>
+            <li>SQL and MySQL</li>
+            <li>Spreadsheets and pivot tables</li>
+            <li>Cleaning, visualising and reporting on data</li>
           </ul>
-        </article>
-        <article class="card">
-          <h3>Software Development</h3>
+        </div>
+        <div>
+          <h3>Software development</h3>
           <ul>
-            <li>Python, Django</li>
-            <li>JavaScript, HTML, CSS</li>
-            <li>Mobile &amp; web apps</li>
-            <li>Process automation</li>
+            <li>Kotlin and Jetpack Compose</li>
+            <li>React Native, Expo and Next.js</li>
+            <li>Python, Django, Node.js and Express</li>
+            <li>Supabase, Git and GitHub Actions</li>
           </ul>
-        </article>
-      </div>
-
-      <h3 class="sub">Certifications &amp; training</h3>
-      <ul class="certs">
-        <li><span class="tag">Google</span> IT Support Professional Certificate</li>
-        <li><span class="tag">Google</span> Data Analytics: Foundations, Ask Questions, Prepare Data, Process Data</li>
-        <li><span class="tag">Cisco</span> Networking Academy: Network Security, LAN/WAN Management</li>
-        <li><span class="tag">KCA</span> BSc Software Development (2024 – 2026)</li>
-      </ul>
-    </section>
-
-    <section id="projects" class="block">
-      <h2><span class="num">03</span> Projects</h2>
-      <p class="muted">Pulled live from GitHub, most recently updated first.</p>
-      <div class="filters" role="group" aria-label="Filter projects by language">
-        <button class="chip active" data-lang="all">All</button>
-      </div>
-      <div class="cards repos" id="repos">
-        <p class="muted loading">Loading repositories…</p>
+        </div>
       </div>
     </section>
 
-    <section id="contact" class="block contact">
-      <h2><span class="num">04</span> Contact</h2>
-      <p>Open to IT support, data analytics and junior developer roles and internships.</p>
-      <div class="cta">
-        <a class="btn primary" href="mailto:kiprotichleonard263@gmail.com">Email me</a>
-        <a class="btn" href="https://www.linkedin.com/in/leonardkiprotich-87664a352" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="btn" href="https://github.com/LEONARD-CCNA" target="_blank" rel="noopener">GitHub ↗</a>
+    <section class="band" id="education" aria-labelledby="education-title">
+      <div class="wrap split">
+        <h2 id="education-title">Education</h2>
+        <div>
+          <ol class="timeline">
+            <li>
+              <p class="when">2024 to 2026</p>
+              <div>
+                <h3>BSc Software Development</h3>
+                <p>KCA University, Nairobi. Graduating December 2026.</p>
+              </div>
+            </li>
+            <li>
+              <p class="when">2024 to 2025</p>
+              <div>
+                <h3>Cisco Networking Academy</h3>
+                <p>Network security, systems, and LAN and WAN management.</p>
+              </div>
+            </li>
+          </ol>
+          <h3 class="certs-title">Certifications</h3>
+          <ul class="certs">
+            <li>Google IT Support Professional Certificate</li>
+            <li>Google Data Analytics: Ask Questions to Make Data-Driven Decisions, Prepare Data for Exploration, Process Data from Dirty to Clean</li>
+            <li>Cisco: Introduction to Data Science, Data Analytics Essentials</li>
+          </ul>
+        </div>
       </div>
+    </section>
+
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Let's talk</h2>
+      <p>I'm looking for IT support, data analyst and junior developer roles in Nairobi or remote. Email is the fastest way to reach me.</p>
+      <div class="email-row">
+        <a class="email" href="mailto:kiprotichleonard263@gmail.com">kiprotichleonard263@gmail.com</a>
+        <button class="button copy" type="button" data-copy="kiprotichleonard263@gmail.com">Copy email</button>
+        <span class="copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <p class="elsewhere">
+        <a href="https://www.linkedin.com/in/leonardkiprotich-87664a352" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/LEONARD-CCNA" target="_blank" rel="noopener">GitHub</a>
+      </p>
     </section>
   </main>
 
-  <footer>
-    <p>© <span id="year"></span> Leonard Kiprotich · Nairobi, Kenya</p>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Leonard Kiprotich. Built by hand with HTML, CSS and JavaScript, hosted on GitHub Pages.</p>
+    </div>
   </footer>
 
   <script src="app.js"></script>

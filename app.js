@@ -1,39 +1,24 @@
-// Portfolio script: loads public repos from the GitHub API and renders them.
+// Portfolio script: lists GitHub repos that aren't featured above, and wires up "Copy email".
 const GITHUB_USER = "LEONARD-CCNA";
 
-// Repos to hide from the portfolio (e.g. coursework you don't want to feature).
-// CHATBOT, DJANGO and finity are empty repos, hidden until they have code.
-const HIDDEN_REPOS = ["LEONARD-CCNA", "LEONARD-CCNA.github.io", "CHATBOT", "DJANGO", "finity"];
+// Featured as case studies on the page, so left out of "More on GitHub".
+const FEATURED = ["ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3", "Hikers-tv-update-", "JAVASCRIPT"];
+// The site and profile repos, plus repos that are still empty.
+const HIDDEN = ["LEONARD-CCNA", "LEONARD-CCNA.github.io", "CHATBOT", "DJANGO", "finity"];
 
-const LANG_COLORS = {
-  Python: "#3572A5",
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-  Dart: "#00B4AB",
-  Kotlin: "#A97BFF",
-  Java: "#b07219",
-  "Jupyter Notebook": "#DA5B0B",
-  Shell: "#89e051",
-};
+const CACHE_KEY = "gh-repos-cache";
+const CACHE_MS = 60 * 60 * 1000; // 1 hour
 
-const reposEl = document.getElementById("repos");
-const filtersEl = document.querySelector(".filters");
-let allRepos = [];
-
+const listEl = document.getElementById("repos");
 document.getElementById("year").textContent = new Date().getFullYear();
 
 function prettyName(name) {
-  return name.replace(/[-_]+/g, " ").replace(/\s+$/, "").trim();
+  return name.replace(/[-_]+/g, " ").trim();
 }
 
-function timeAgo(iso) {
-  const days = Math.floor((Date.now() - new Date(iso)) / 86400000);
-  if (days < 1) return "today";
-  if (days < 30) return `${days}d ago`;
-  if (days < 365) return `${Math.floor(days / 30)}mo ago`;
-  return `${Math.floor(days / 365)}y ago`;
+function updated(iso) {
+  const d = new Date(iso);
+  return `Updated ${d.toLocaleDateString("en-GB", { month: "short", year: "numeric" })}`;
 }
 
 function el(tag, attrs = {}, text) {
@@ -42,55 +27,6 @@ function el(tag, attrs = {}, text) {
   if (text !== undefined) node.textContent = text;
   return node;
 }
-
-function renderRepos(lang) {
-  reposEl.innerHTML = "";
-  const list = lang === "all" ? allRepos : allRepos.filter((r) => r.language === lang);
-  list.forEach((repo) => {
-    const card = el("a", { class: "card repo", href: repo.homepage || repo.html_url, target: "_blank", rel: "noopener" });
-    card.appendChild(el("h3", {}, prettyName(repo.name)));
-    card.appendChild(el("p", {}, repo.description || "Documentation coming soon."));
-    const meta = el("div", { class: "meta" });
-    if (repo.language) {
-      const langSpan = el("span");
-      const dot = el("span", { class: "dot" });
-      dot.style.background = LANG_COLORS[repo.language] || "var(--accent-2)";
-      langSpan.append(dot, repo.language);
-      meta.appendChild(langSpan);
-    }
-    if (repo.stargazers_count) meta.appendChild(el("span", {}, `★ ${repo.stargazers_count}`));
-    meta.appendChild(el("span", {}, timeAgo(repo.pushed_at)));
-    card.appendChild(meta);
-    reposEl.appendChild(card);
-  });
-}
-
-function renderFilters() {
-  const langs = [...new Set(allRepos.map((r) => r.language).filter(Boolean))].sort();
-  langs.forEach((lang) => {
-    const chip = el("button", { class: "chip", "data-lang": lang }, lang);
-    filtersEl.appendChild(chip);
-  });
-  filtersEl.addEventListener("click", (e) => {
-    const btn = e.target.closest(".chip");
-    if (!btn) return;
-    filtersEl.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-    btn.classList.add("active");
-    renderRepos(btn.dataset.lang);
-  });
-}
-
-function showFallback() {
-  reposEl.innerHTML = "";
-  const msg = el("p", { class: "muted" }, "Couldn't load projects right now. ");
-  const link = el("a", { href: `https://github.com/${GITHUB_USER}?tab=repositories`, target: "_blank", rel: "noopener" }, "Browse them on GitHub ↗");
-  link.style.color = "var(--accent)";
-  msg.appendChild(link);
-  reposEl.appendChild(msg);
-}
-
-const CACHE_KEY = "gh-repos-cache";
-const CACHE_MS = 60 * 60 * 1000; // 1 hour
 
 function readCache() {
   try {
@@ -114,25 +50,50 @@ async function fetchRepos() {
     writeCache(data);
     return data;
   } catch (err) {
-    // Rate-limited or offline: fall back to the snapshot bundled with the site.
-    console.warn("GitHub API unavailable, using repos.json snapshot:", err.message);
+    // Rate-limited or offline: use the snapshot that ships with the site.
     const res = await fetch("repos.json");
     if (!res.ok) throw new Error("No snapshot available");
     return res.json();
   }
 }
 
-async function loadRepos() {
-  try {
-    const data = await fetchRepos();
-    allRepos = data.filter((r) => !r.fork && !HIDDEN_REPOS.includes(r.name));
-    document.getElementById("stat-repos").textContent = allRepos.length;
-    renderFilters();
-    renderRepos("all");
-  } catch (err) {
-    console.error(err);
-    showFallback();
-  }
+function render(repos) {
+  listEl.innerHTML = "";
+  repos.forEach((repo) => {
+    const li = el("li");
+    li.appendChild(el("a", { href: repo.homepage || repo.html_url, target: "_blank", rel: "noopener" }, prettyName(repo.name)));
+    if (repo.description) li.appendChild(el("p", { class: "repo-desc" }, repo.description));
+    const facts = [repo.language, updated(repo.pushed_at)].filter(Boolean).join(", ");
+    li.appendChild(el("p", { class: "repo-facts" }, facts));
+    listEl.appendChild(li);
+  });
 }
 
-loadRepos();
+function showError() {
+  listEl.innerHTML = "";
+  const li = el("li", { class: "repo-loading" }, "The repository list didn't load. ");
+  li.appendChild(el("a", { href: `https://github.com/${GITHUB_USER}?tab=repositories`, target: "_blank", rel: "noopener" }, "See all repositories on GitHub"));
+  listEl.appendChild(li);
+}
+
+fetchRepos()
+  .then((data) => {
+    const repos = data.filter((r) => !r.fork && !FEATURED.includes(r.name) && !HIDDEN.includes(r.name));
+    repos.length ? render(repos) : showError();
+  })
+  .catch(showError);
+
+// Copy email
+const copyBtn = document.querySelector(".copy");
+const copyStatus = document.querySelector(".copy-status");
+if (copyBtn) {
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(copyBtn.dataset.copy);
+      copyStatus.textContent = "Email copied";
+    } catch (_) {
+      copyStatus.textContent = "Copy didn't work here. Select the address instead.";
+    }
+    setTimeout(() => (copyStatus.textContent = ""), 3000);
+  });
+}
