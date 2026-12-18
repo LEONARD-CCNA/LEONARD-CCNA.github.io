@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=17" />
+  <link rel="stylesheet" href="style.css?v=18" />
 
   <script type="application/ld+json">
   {
@@ -89,7 +89,7 @@
     <section class="wrap section" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p>Nine projects that show how I work. Each links to its code.</p>
+        <p>Ten projects that show how I work. Each links to its code.</p>
       </div>
 
       <article class="case">
@@ -199,6 +199,28 @@
           <p class="stack">Python, PowerShell, Active Directory, Linux</p>
           <a href="https://github.com/LEONARD-CCNA/onboard-offboard" target="_blank" rel="noopener">Read the code</a>
           <a href="https://leonard-ccna.github.io/onboard-offboard/sample-plan.html" target="_blank" rel="noopener">See an example plan</a>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-meta">
+          <p class="case-year">2026</p>
+          <p>IT support tool</p>
+          <p>Solo</p>
+        </div>
+        <div class="case-body">
+          <h3>snapback, encrypted backups you can prove will restore</h3>
+          <p>Backs up an office's file share and laptops to a USB drive, second disk or network share. Every backup is a full snapshot, but only changed data is stored, and everything is encrypted before it's written. A retention policy keeps 7 daily, 4 weekly and 6 monthly copies, and a report flags any machine that has stopped backing up.</p>
+          <ul class="findings">
+            <li>Data is cut into chunks named by a keyed hash, so a file stored twice costs nothing and a stolen backup drive reveals nothing. AES-256-GCM detects any change to the stored data.</li>
+            <li>Restores are checked against the checksum taken at backup time and never write outside the target, even from a tampered snapshot. One folder can be put back in place after ransomware.</li>
+            <li>69 tests, and on every push CI backs up, restores, recovers from simulated ransomware and detects deliberately damaged data on both Ubuntu and Windows.</li>
+          </ul>
+        </div>
+        <div class="case-side">
+          <p class="stack">Python, AES-256-GCM, Windows and Linux</p>
+          <a href="https://github.com/LEONARD-CCNA/snapback" target="_blank" rel="noopener">Read the code</a>
+          <a href="https://leonard-ccna.github.io/snapback/sample-report.html" target="_blank" rel="noopener">See an example report</a>
         </div>
       </article>
 
@@ -372,6 +394,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=17"></script>
+  <script src="app.js?v=18"></script>
 </body>
 </html>

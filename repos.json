@@ -1,5 +1,15 @@
 [
   {
+    "name": "snapback",
+    "html_url": "https://github.com/LEONARD-CCNA/snapback",
+    "pushed_at": "2026-12-18T18:40:00Z",
+    "description": "Encrypted, deduplicated backups for Windows and Linux: only changed data is stored, every restore is checked against its checksum, old snapshots are thinned by a retention policy, and a report flags machines that stopped backing up.",
+    "language": "Python",
+    "homepage": "https://leonard-ccna.github.io/snapback/sample-report.html",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
     "name": "onboard-offboard",
     "html_url": "https://github.com/LEONARD-CCNA/onboard-offboard",
     "pushed_at": "2026-12-18T17:54:00Z",
