@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=13" />
+  <link rel="stylesheet" href="style.css?v=14" />
 
   <script type="application/ld+json">
   {
@@ -89,7 +89,7 @@
     <section class="wrap section" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p>Five projects that show how I work. Each links to its code.</p>
+        <p>Six projects that show how I work. Each links to its code.</p>
       </div>
 
       <article class="case">
@@ -111,6 +111,28 @@
           <p class="stack">Python standard library, pytest, GitHub Actions</p>
           <a href="https://github.com/LEONARD-CCNA/logsentry" target="_blank" rel="noopener">Read the code</a>
           <a href="https://leonard-ccna.github.io/logsentry/sample-report.html" target="_blank" rel="noopener">See a sample report</a>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-meta">
+          <p class="case-year">2026</p>
+          <p>Network tool</p>
+          <p>Solo</p>
+        </div>
+        <div class="case-body">
+          <h3>lan-inventory, a network inventory and change tracker</h3>
+          <p>Answers the first questions anyone looking after an office network has to answer: what devices are on it, what each one runs, and which services shouldn't be there. Run it again next week and it shows what changed, such as a new device someone plugged in or a database port that opened.</p>
+          <ul class="findings">
+            <li>Finds devices with plain TCP connections, no admin rights needed. A refused connection still proves a device is there, and the ARP table catches devices whose firewall drops everything.</li>
+            <li>Reads service greetings to spot SSH on unusual ports, and flags Telnet, open databases, VNC and Remote Desktop with advice on fixing each one.</li>
+            <li>Refuses public addresses by default. 36 tests start real servers on the test machine and scan them.</li>
+          </ul>
+        </div>
+        <div class="case-side">
+          <p class="stack">Python, asyncio, sockets, GitHub Actions</p>
+          <a href="https://github.com/LEONARD-CCNA/lan-inventory" target="_blank" rel="noopener">Read the code</a>
+          <a href="https://leonard-ccna.github.io/lan-inventory/sample-report.html" target="_blank" rel="noopener">See an example report</a>
         </div>
       </article>
 
@@ -284,6 +306,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

@@ -1,5 +1,15 @@
 [
   {
+    "name": "lan-inventory",
+    "html_url": "https://github.com/LEONARD-CCNA/lan-inventory",
+    "pushed_at": "2026-12-18T14:41:00Z",
+    "description": "Lists the devices on a network, the services they run and the risky ones, and shows what changed since the last scan. Python, no dependencies.",
+    "language": "Python",
+    "homepage": null,
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
     "name": "logsentry",
     "html_url": "https://github.com/LEONARD-CCNA/logsentry",
     "pushed_at": "2026-12-18T14:40:00Z",
