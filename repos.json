@@ -1,5 +1,15 @@
 [
   {
+    "name": "endpoint-health",
+    "html_url": "https://github.com/LEONARD-CCNA/endpoint-health",
+    "pushed_at": "2026-12-18T15:40:00Z",
+    "description": "Checks a Windows or Linux machine's disk, memory, updates, firewall, antivirus, encryption and admin accounts, says how to fix each problem, and combines many machines into one fleet report.",
+    "language": "Python",
+    "homepage": "https://leonard-ccna.github.io/endpoint-health/fleet-report.html",
+    "stargazers_count": 0,
+    "fork": false
+  },
+  {
     "name": "ios-config-toolkit",
     "html_url": "https://github.com/LEONARD-CCNA/ios-config-toolkit",
     "pushed_at": "2026-12-18T14:54:00Z",

@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=16" />
 
   <script type="application/ld+json">
   {
@@ -89,7 +89,7 @@
     <section class="wrap section" id="work" aria-labelledby="work-title">
       <div class="section-head">
         <h2 id="work-title">Selected work</h2>
-        <p>Seven projects that show how I work. Each links to its code.</p>
+        <p>Eight projects that show how I work. Each links to its code.</p>
       </div>
 
       <article class="case">
@@ -155,6 +155,28 @@
           <p class="stack">Python, Jinja2, YAML, Cisco IOS, GitHub Actions</p>
           <a href="https://github.com/LEONARD-CCNA/ios-config-toolkit" target="_blank" rel="noopener">Read the code</a>
           <a href="https://leonard-ccna.github.io/ios-config-toolkit/sample-audit.html" target="_blank" rel="noopener">See a sample audit</a>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="case-meta">
+          <p class="case-year">2026</p>
+          <p>IT support tool</p>
+          <p>Solo</p>
+        </div>
+        <div class="case-body">
+          <h3>endpoint-health, a health and security check for every PC in an office</h3>
+          <p>Checks a Windows or Linux machine for the problems IT support gets called about and the security gaps to close first: a full disk, missing updates, a firewall that's off, old antivirus definitions, an unencrypted laptop, Telnet-era remote access, too many admins. Every finding says how to fix it. Run it on each machine and it combines them into one office-wide report.</p>
+          <ul class="findings">
+            <li>A PowerShell collector reads Defender, BitLocker, firewall profiles, updates, RDP and SMBv1 on Windows; the Linux collector reads /proc, apt or dnf, ufw, LUKS and sshd_config the way sshd itself does.</li>
+            <li>Anything it can't read without admin rights is reported as unknown, with how to include it, never guessed.</li>
+            <li>89 tests use a fake machine and recorded output, and CI also runs the tool for real on Ubuntu and Windows Server on every push.</li>
+          </ul>
+        </div>
+        <div class="case-side">
+          <p class="stack">Python, PowerShell, GitHub Actions</p>
+          <a href="https://github.com/LEONARD-CCNA/endpoint-health" target="_blank" rel="noopener">Read the code</a>
+          <a href="https://leonard-ccna.github.io/endpoint-health/fleet-report.html" target="_blank" rel="noopener">See an example office report</a>
         </div>
       </article>
 
@@ -328,6 +350,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>
