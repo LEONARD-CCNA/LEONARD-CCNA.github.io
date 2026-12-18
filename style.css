@@ -149,7 +149,6 @@ a:hover { color: var(--ink); }
 .repo-list a:hover { color: var(--jacaranda-deep); text-decoration: underline; }
 .repo-desc { margin-top: 0.3rem; font-size: 0.95rem; }
 .repo-facts { margin-top: 0.35rem; font-size: 0.85rem; color: var(--muted); }
-.repo-loading { color: var(--muted); }
 
 /* Roadmap */
 
@@ -224,7 +223,7 @@ a:hover { color: var(--ink); }
 }
 
 @media print {
-  .site-header, .actions, .copy, .more { display: none; }
+  .site-header, .actions, .copy { display: none; }
   body { background: #fff; }
   .band { background: none; }
   .portrait img { box-shadow: none; }

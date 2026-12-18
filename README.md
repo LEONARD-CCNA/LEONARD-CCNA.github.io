@@ -7,8 +7,8 @@ Personal portfolio site for **Leonard Kiprotich (LEOKIP)**: IT support, data ana
 ## Features
 
 - Static site with no build step: plain HTML, CSS and JavaScript
-- Four hand-written case studies, plus a live list of other repos from the GitHub API
-- Caches the API response for an hour and falls back to `repos.json` if GitHub is unavailable
+- Hand-written case studies for every featured project, plus a list of earlier projects and coursework
+- Every project on the page links to a public repository; nothing is listed before it exists on GitHub
 - Responsive down to small phones, keyboard-accessible, print-friendly
 - Open Graph preview image, structured data for search engines, and a custom 404 page
 
@@ -25,14 +25,11 @@ python -m http.server 8000
 
 | What | Where |
 |---|---|
-| GitHub username | `GITHUB_USER` in `app.js` |
-| Hide a repo from the list | add it to `HIDDEN` in `app.js` |
-| Repos shown as case studies | `FEATURED` in `app.js`, and the `.case` articles in `index.html` |
+| Case studies | the `.case` articles in `index.html` |
+| Earlier projects and coursework | the `.repo-list` in `index.html` |
 | Colours and fonts | CSS variables at the top of `style.css` |
 | About, skills, education | `index.html` |
 | Link preview image | `assets/og.png` (1200 × 630) |
-
-Tip: add a **description** and a **website** link to each GitHub repo. The cards show both automatically.
 
 ## Deploy
 
