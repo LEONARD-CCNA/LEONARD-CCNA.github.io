@@ -2,7 +2,8 @@
 const GITHUB_USER = "LEONARD-CCNA";
 
 // Repos to hide from the portfolio (e.g. coursework you don't want to feature).
-const HIDDEN_REPOS = ["LEONARD-CCNA", "LEONARD-CCNA.github.io"];
+// CHATBOT, DJANGO and finity are empty repos, hidden until they have code.
+const HIDDEN_REPOS = ["LEONARD-CCNA", "LEONARD-CCNA.github.io", "CHATBOT", "DJANGO", "finity"];
 
 const LANG_COLORS = {
   Python: "#3572A5",
