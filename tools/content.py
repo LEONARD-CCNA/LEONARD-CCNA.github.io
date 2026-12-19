@@ -58,6 +58,8 @@ COURSES = {
     "k-testing": ("KCA University", "Software Testing"),
     "k-netprog": ("KCA University", "Network Programming"),
     "k-ai": ("KCA University", "Artificial Intelligence Programming"),
+    "k-aap": ("KCA University", "Advanced Application Programming"),
+    "k-dist": ("KCA University", "Distributed Systems"),
 }
 
 PROJECTS = [
@@ -865,6 +867,132 @@ PROJECTS = [
             "The APK is signed with a development key, so it's for trying out, not the Play Store.",
         ],
         "links": [("Read the code", "https://github.com/LEONARD-CCNA/deadline-tracker"), ("See all the screenshots", "https://github.com/LEONARD-CCNA/deadline-tracker/tree/main/docs/screenshots")],
+    },
+    {
+        "slug": "duka-pos",
+        "repo": "duka-pos",
+        "name": "Duka POS",
+        "title": "A till for a small Kenyan shop: cash, M-Pesa and VAT",
+        "vlan": 50,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Web app",
+        "oneliner": "A point-of-sale system for a small shop: scan items, take cash, M-Pesa or both, print a receipt and cash up at the end of the day.",
+        "summary": (
+            "Cashiers scan items and take cash, M-Pesa or a split of the two; stock goes down, VAT is taken out of the "
+            "shelf price, and an 80mm receipt prints. Managers add products, receive deliveries and count stock, give "
+            "refunds, read an audit log and cash up with an end-of-day report. C# and ASP.NET Core Razor Pages, with the "
+            "shop's rules in their own library and everything in one SQLite file on the shop's own computer."
+        ),
+        "why": (
+            "A duka runs on a notebook, a calculator and M-Pesa messages, so at closing time nobody can say what the drawer "
+            "should hold or which items are running out. A till has to be quick for the cashier and hard to cheat: one "
+            "M-Pesa SMS shown twice, a price changed mid-sale or a cashier giving refunds are exactly what goes wrong."
+        ),
+        "proof": "84 tests on Linux and Windows, from VAT arithmetic to the whole web app driven in memory, then the published app is started and signed in to",
+        "tests": 84,
+        "ci": True,
+        "stack": ["C#", "ASP.NET Core", "Razor Pages", "SQLite"],
+        "features": [
+            "Cash, M-Pesa or both; change only ever in cash, and each M-Pesa code can pay for one sale only.",
+            "VAT taken out of VAT-inclusive prices for standard, zero-rated and exempt goods, agreeing with the receipts to the cent.",
+            "Stock checked at scanning and again at payment, deliveries and counts recorded, and low stock flagged.",
+            "PIN sign-in with lockout, cashier and manager roles enforced in the business layer, and an audit log of every sensitive change.",
+        ],
+        "how": [
+            ("Core", "A class library holds every rule: staff, catalogue, till, refunds and reports, each operation one SQLite transaction."),
+            ("Web", "Razor Pages on top, posting forms and redirecting, so refreshing the till never scans or charges twice."),
+            ("Tests", "xUnit with a real temporary database and a clock the tests set, plus the whole web app run in memory like a browser."),
+        ],
+        "sample": (
+            "             DUKA LA AMANI\n"
+            "----------------------------------------\n"
+            "Maize flour 2kg  1 x 210.00     210.00 Z\n"
+            "Cooking oil 1L   1 x 380.00     380.00 A\n"
+            "TOTAL                        KES 845.00\n"
+            "M-Pesa TLK3Q9XB2M                500.00\n"
+            "Cash                             500.00\n"
+            "Change                           155.00\n"
+            "A 16% on 570.00               VAT 78.62"
+        ),
+        "image": "duka-pos",
+        "image_alt": "The Duka POS till as a cashier sees it: maize flour, cooking oil, sugar, two loaves and three packets of milk in the basket, KES 1,105.00 to pay, and KES 700 cash plus KES 500 by M-Pesa entered with its code.",
+        "caption": ("See all the screenshots", ", taken from the running demo shop by a browser in CI."),
+        "practised": [
+            ("k-aap", "a layered .NET application in C#: a class library for the rules, Razor Pages on top, SQLite underneath"),
+            ("k-ase", "one place for every rule, roles checked below the pages, transactions and an audit log"),
+            ("k-testing", "a controllable clock, real temporary databases and in-memory tests of the whole web app"),
+            ("g-security", "PIN hashing and lockout, anti-forgery tokens, parameterised SQL and a strict content security policy"),
+        ],
+        "limits": [
+            "Not a KRA eTIMS system: a VAT-registered business still has to issue eTIMS invoices.",
+            "M-Pesa payments are checked by their code, not confirmed with Safaricom's API.",
+            "Refunds are for whole sales only.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/duka-pos"), ("See all the screenshots", "https://github.com/LEONARD-CCNA/duka-pos/tree/main/docs/screenshots")],
+    },
+    {
+        "slug": "lan-chat",
+        "repo": "lan-chat",
+        "name": "lan-chat",
+        "title": "Chat for an office network, over TCP sockets",
+        "vlan": 20,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Network app",
+        "oneliner": "Chat rooms and private messages for an office network: one server, a terminal client that finds it by itself, and no internet needed.",
+        "summary": (
+            "One person runs the server and everyone else runs the client, which finds the server with a UDP broadcast. "
+            "People join rooms, talk, send private messages and catch up on each room's recent history. Plain Java with no "
+            "third-party libraries: TCP sockets, a line-based text protocol and a pair of virtual threads per connection, "
+            "with defences against floods, huge lines, slow readers and dropped connections."
+        ),
+        "why": (
+            "Office chat usually means a WhatsApp group on personal phones, or a service that stops when the internet does. "
+            "A small chat server on the local network keeps working offline, and building one is the best way to meet what "
+            "real servers deal with: many clients at once, slow ones, abusive ones and ones that vanish."
+        ),
+        "proof": "59 tests through real sockets, on Java 21 and 25 on Linux and Java 21 on Windows, then two clients talk through a real server",
+        "tests": 59,
+        "ci": True,
+        "stack": ["Java", "TCP and UDP sockets", "Virtual threads", "JUnit"],
+        "features": [
+            "Finds the server by UDP broadcast, the way a printer search does; no IP address to type.",
+            "Rooms with the last 50 messages kept, private messages, nickname changes and a who-is-here list.",
+            "Fixed memory per client: lines capped at 1,024 bytes and a bounded outbox, so a slow reader is cut off instead of slowing everyone.",
+            "A token bucket per person against floods, idle timeouts, and control characters stripped so nobody can repaint another screen.",
+        ],
+        "how": [
+            ("Protocol", "One UTF-8 line per command or event, such as JOIN, MSG and PM, so even nc works as a client."),
+            ("Server", "All shared state sits in one Hub behind one lock; each connection has a reader and a writer virtual thread."),
+            ("Discovery", "The client broadcasts a question on every network it's on, and each server answers with its name and port."),
+        ],
+        "sample": (
+            "$ java -jar lan-chat.jar client --nick brian\n"
+            "Looking for a chat server on this network...\n"
+            "Found office-chat at 192.0.2.2:4040\n"
+            "* You joined #general\n"
+            "In #general: amani, brian\n"
+            "[#general] brian: anyone for lunch?\n"
+            "(private to amani) 1pm at the usual place?\n"
+            "(private from amani) yes, see you there\n"
+            "Rooms: #general (2), #sales (1)"
+        ),
+        "image": "lan-chat",
+        "caption": ("Run it yourself", ": a real session with one server and two clients, as captured."),
+        "image_alt": "Three terminals from one real session. The server, office-chat, listens on port 4040 and logs two people leaving. Amani's and Brian's clients each find the server by themselves, join #general, and show Brian's message to the room and the private messages between them.",
+        "practised": [
+            ("k-netprog", "TCP server and client sockets, UDP broadcast, a text protocol, timeouts and dropped connections"),
+            ("k-dist", "shared state under one lock, per-connection threads, back-pressure and failure of slow or vanished clients"),
+            ("k-java", "virtual threads, concurrent queues and the java.net API, with no outside libraries"),
+            ("k-testing", "a real server on a free port in every test, a clock the tests move, and 20 clients at once"),
+        ],
+        "limits": [
+            "No encryption or accounts: meant for a trusted office network.",
+            "Terminal client only, with no desktop or phone app.",
+            "History lives in memory, so a server restart clears it.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/lan-chat")],
     },
     {
         "slug": "food-price-forecasting",
