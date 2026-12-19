@@ -22,7 +22,7 @@ VLAN = {v["id"]: v for v in C.VLANS}
 HOSTNAMES = {
     "logsentry": "logsentry", "lan-inventory": "lan-inventory", "ios-config-toolkit": "ios-config-toolkit",
     "endpoint-health": "endpoint-health", "onboard-offboard": "onboard-offboard", "snapback": "snapback",
-    "food-price-forecasting": "food-prices", "hikers-home": "hikers-home",
+    "food-price-forecasting": "food-prices", "hardaudit": "hardaudit", "hikers-home": "hikers-home",
     "support-chatbot": "chatbot", "acilah": "acilah", "first-portfolio": "first-site",
     "mysql-labs": "mysql-labs", "data-science-labs": "ds-labs", "git-assignment": "git-basics",
 }

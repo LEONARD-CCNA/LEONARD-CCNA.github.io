@@ -433,6 +433,76 @@ PROJECTS = [
         "links": [("Read the code", "https://github.com/LEONARD-CCNA/snapback"), ("See an example report", SITE + "/snapback/sample-report.html")],
     },
     {
+        "slug": "hardaudit",
+        "repo": "hardaudit",
+        "name": "hardaudit",
+        "title": "A Linux hardening audit that writes its own fix script",
+        "vlan": 10,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Security tool",
+        "oneliner": "Checks how well a Linux server is locked down, with evidence for every finding and a reviewed script that fixes what's safe to fix.",
+        "summary": (
+            "Runs 56 checks across SSH, accounts and passwords, file permissions, kernel and network settings, mounts, "
+            "services, logging, the firewall and updates. Every finding says what it found, the exact file and line, why "
+            "it matters and how to fix it, and the result is a score weighted by severity. Then it writes a fix script to "
+            "read before running: it previews by default, backs up every file with --apply, and never touches anything "
+            "that could lock you out."
+        ),
+        "why": (
+            "Most servers are set up once and never looked at again. They keep the defaults: root can log in over SSH, "
+            "the kernel accepts ICMP redirects, there's no firewall, logs vanish at reboot. Hardening benchmarks list "
+            "hundreds of settings, and checking one against a server by hand takes a day. hardaudit does it in seconds "
+            "and fixes the safe ones the same way every time."
+        ),
+        "proof": "75 tests; CI audits, fixes and re-audits a real Ubuntu machine and three distributions",
+        "tests": 75,
+        "ci": True,
+        "stack": ["Python", "Bash", "Linux"],
+        "features": [
+            "Reads SSH settings the way sshd does: the first value wins and included files count where they're included, so it can name the cloud-init file that turns password logins back on.",
+            "Checks every kernel setting twice, as it is now and as it will be after a reboot, following systemd-sysctl's file order.",
+            "The fix script previews by default, backs up every file it touches, never follows a symbolic link, and checks SSH changes with sshd -t before keeping them.",
+            "Audits a mounted disk image or container with --root, and compares two runs to show what got weaker since last time.",
+            "Built for big machines: on GitHub's runner it fixed 770,332 files and folders anyone could change in under a minute.",
+        ],
+        "how": [
+            ("Read", "Every path is read inside the system being audited, the running machine or one under --root, and links can't lead out of it."),
+            ("Check", "56 checks report status, evidence and fixes. Fixes are plain data, like `chmod o-w /etc/crontab`, never actions."),
+            ("Fix", "The fixes become one bash script. CI runs it on a real Ubuntu machine, proves SSH logins still work, and audits again: every fix it claimed must now pass."),
+        ],
+        "sample": (
+            "$ sudo hardaudit scan --fix-script fix.sh\n"
+            "Score 29/100: 14 passed, 40 failed (8 high, 17 medium, 15 low), 0 unknown, 2 skipped.\n"
+            "\n"
+            "  FAIL    SSH-02  SSH passwords are turned off [medium]\n"
+            "                  > /etc/ssh/sshd_config.d/50-cloud-init.conf:1  PasswordAuthentication yes\n"
+            "  FAIL    KRN-02  This machine doesn't route traffic [medium]\n"
+            "                  > /etc/sysctl.conf:2  net.ipv4.ip_forward = 1\n"
+            "\n"
+            "$ sudo bash fix.sh            # shows what it would change\n"
+            "$ sudo bash fix.sh --apply    # backs up, then changes\n"
+            "$ hardaudit diff before.json after.json\n"
+            "duka-web-01: score 29 -> 62 (+33)"
+        ),
+        "image": "hardaudit",
+        "image_alt": "hardaudit's report for an example web server: a score of 29 out of 100, failures by area, and the first SSH finding with the line that causes it.",
+        "practised": [
+            ("g-security", "hardening, least privilege, password policy and lockout through PAM, firewalls, auditing"),
+            ("g-os", "Linux permissions, SUID and sticky bits, users, groups and /etc/shadow, mount options, kernel parameters"),
+            ("g-sysadmin", "systemd services, scheduled jobs, logging, automatic updates, scripting changes safely"),
+            ("c-defense", "host hardening, reducing the attack surface, firewalls, logging and monitoring"),
+            ("c-itn", "ICMP redirects, IP forwarding and routing, TCP SYN, ports and services"),
+            ("k-testing", "example systems with known answers, apply-and-reaudit tests, CI on a real machine and three distributions"),
+        ],
+        "limits": [
+            "It follows common hardening guidance, including the CIS Benchmarks, but a pass doesn't mean CIS compliance.",
+            "Debian, Ubuntu and the Red Hat family are covered fully; service checks assume systemd.",
+            "It reads settings rather than trying to break in, so it belongs alongside a vulnerability scanner, not instead of one.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/hardaudit"), ("See an example report", SITE + "/hardaudit/sample-report.html")],
+    },
+    {
         "slug": "food-price-forecasting",
         "repo": "ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3",
         "name": "Food price forecasting",
