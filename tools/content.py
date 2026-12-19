@@ -689,6 +689,65 @@ PROJECTS = [
         "links": [("Read the code", "https://github.com/LEONARD-CCNA/mpesa-analyser"), ("See the demo report", SITE + "/mpesa-analyser/")],
     },
     {
+        "slug": "kenya-fuel-tracker",
+        "repo": "kenya-fuel-tracker",
+        "name": "kenya-fuel-tracker",
+        "title": "What fuel costs in Kenya, collected and checked every month",
+        "vlan": 40,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Data pipeline",
+        "oneliner": "Collects EPRA's pump prices for every town and Kenya's consumer price index on a schedule, checks them, keeps the history and publishes a dashboard.",
+        "summary": (
+            "A scheduled pipeline in GitHub Actions that reads EPRA's maximum pump prices for more than 220 towns and the "
+            "KNBS consumer price index through the IMF's data API, checks them, merges them into CSV files in the "
+            "repository and rebuilds a static dashboard: Nairobi's prices now and since November 2024, fuel against prices "
+            "in general, every town's price, inflation since 2014 and the biggest monthly moves."
+        ),
+        "why": (
+            "Fuel prices are reset on the 14th of every month and drive what everything else costs, but EPRA's page only "
+            "keeps about two years and nobody lines them up against inflation. This keeps the full record and answers the "
+            "questions people actually ask: what does fuel cost in my town, and is it rising faster than everything else?"
+        ),
+        "proof": "21 tests on saved copies of each source, CI on Python 3.11 to 3.13, and checks on the real data before every save",
+        "tests": 21,
+        "ci": True,
+        "stack": ["Python", "GitHub Actions", "SDMX"],
+        "features": [
+            "Runs daily but only visits a source when new data is due, so most days it makes no requests at all.",
+            "Reads robots.txt, names itself honestly, backs off when refused and never tries to get past a bot check.",
+            "Refuses data that fails its checks, and stops rather than misreading a page whose columns change.",
+            "Handles real-world mess: a price list reissued the next day and a review that came four days late.",
+        ],
+        "how": [
+            ("Fetch", "The standard library's HTMLParser reads EPRA's 6,000-row table; xml.etree reads the IMF's SDMX."),
+            ("Check", "Prices, towns, period lengths, Nairobi jumps and month gaps are checked before anything is written."),
+            ("Publish", "New rows are merged and logged, SVG charts are drawn in Python, and Actions commits only on a change."),
+        ],
+        "sample": (
+            "$ python -m fueltracker update --force\n"
+            "EPRA: 6038 rows read, 6038 new, 0 corrected\n"
+            "IMF: 153 months, 0 new, 0 revised\n"
+            "Added 6,038 pump prices for 27 periods, 15 Nov 2024 to 14 Jan 2027.\n"
+            "\n"
+            "$ python -m fueltracker check\n"
+            "0 problems"
+        ),
+        "image": "kenya-fuel-tracker",
+        "image_alt": "The top of the dashboard: Nairobi's petrol at KES 223.96, diesel 224.76 and kerosene 195.24 a litre, each down on last month and up on a year ago, above a step chart of prices since November 2024.",
+        "practised": [
+            ("c-datasci", "collecting, cleaning and charting public data, and indexing two series to compare them fairly"),
+            ("k-netprog", "HTTP from code: timeouts, status codes, retries with back-off and robots.txt"),
+            ("k-testing", "tests on saved copies of each source, including pages that changed shape"),
+        ],
+        "limits": [
+            "Pump prices start in November 2024, the oldest period on EPRA's page when collection began.",
+            "Consumer price figures reach the IMF a few months after KNBS publishes them.",
+            "Prices are the maximum a station may charge; many charge a little less.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/kenya-fuel-tracker"), ("See the dashboard", SITE + "/kenya-fuel-tracker/")],
+    },
+    {
         "slug": "food-price-forecasting",
         "repo": "ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3",
         "name": "Food price forecasting",
