@@ -53,6 +53,8 @@ COURSES = {
     "c-ensa": ("Cisco", "CCNA: Enterprise Networking, Security and Automation"),
     "c-defense": ("Cisco", "Network Defense"),
     "c-datasci": ("Cisco", "Introduction to Data Science"),
+    "k-java": ("KCA University", "Advanced Java"),
+    "k-ase": ("KCA University", "Advanced Software Engineering"),
     "k-testing": ("KCA University", "Software Testing"),
     "k-netprog": ("KCA University", "Network Programming"),
     "k-ai": ("KCA University", "Artificial Intelligence Programming"),
@@ -501,6 +503,70 @@ PROJECTS = [
             "It reads settings rather than trying to break in, so it belongs alongside a vulnerability scanner, not instead of one.",
         ],
         "links": [("Read the code", "https://github.com/LEONARD-CCNA/hardaudit"), ("See an example report", SITE + "/hardaudit/sample-report.html")],
+    },
+    {
+        "slug": "helpdesk",
+        "repo": "helpdesk",
+        "name": "HelpDesk",
+        "title": "IT tickets for a small office, timed in working hours",
+        "vlan": 30,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Web app",
+        "oneliner": "A help desk where staff raise problems and IT works a queue against service targets that count only working hours.",
+        "summary": (
+            "Staff raise tickets and follow the conversation; they only ever see their own. IT agents work a dashboard of "
+            "what needs attention, reply, add internal notes the requester never sees, assign, and change priority. Admins "
+            "manage accounts. Every ticket has a time-to-resolve bar, and its deadline counts only the office's working "
+            "hours, stopping while the ticket waits on the requester. Java 21 servlets on embedded Tomcat, with MySQL."
+        ),
+        "why": (
+            "Small offices run IT support from WhatsApp messages and memory, so requests get lost and nobody can say how long "
+            "fixes take. A ticket queue fixes that, but only if its deadlines are fair: a problem reported at 16:30 on a "
+            "Friday isn't four hours overdue by Friday night. HelpDesk times everything in working hours, like a real "
+            "service desk."
+        ),
+        "proof": "75 tests, run in CI on H2 and again on MySQL 8.4, plus a Docker Compose smoke test",
+        "tests": 75,
+        "ci": True,
+        "stack": ["Java", "Jakarta Servlets", "Tomcat", "MySQL", "Docker"],
+        "features": [
+            "Deadlines in working hours: evenings, weekends and listed holidays don't count, and the clock stops while a ticket waits on the requester.",
+            "Staff see only their own tickets; asking for someone else's gets the same \"not found\" as a ticket that doesn't exist.",
+            "PBKDF2 passwords, account lockout, CSRF tokens, a new session at login, and pages that escape every value by default.",
+            "Two agents editing one ticket: the second is told and shown the latest, instead of silently overwriting the first.",
+        ],
+        "how": [
+            ("Request", "Three filters run first, adding security headers, checking the CSRF token and loading the logged-in account fresh."),
+            ("Rules", "Plain servlets call two services that hold every rule about who may do what, using JDBC with prepared statements."),
+            ("Time", "The services take a clock, so tests move time forward to check deadlines, pauses and tickets closing themselves."),
+        ],
+        "sample": (
+            "$ docker compose up --build\n"
+            "INFO: Applied migration V1__schema.sql\n"
+            "INFO: Demo office ready: 26 tickets\n"
+            "INFO: HelpDesk is running on port 8080\n"
+            "\n"
+            "HD-15  QuickBooks closes when I open the March bank reconciliation\n"
+            "       Urgent  Open  Otieno Ochieng  Overdue by 1 day 2 h\n"
+            "HD-19  Emails to KRA iTax support bounce back\n"
+            "       High    Open  Otieno Ochieng  20 min left"
+        ),
+        "image": "helpdesk",
+        "image_alt": "A HelpDesk ticket as IT sees it: the requester's message, IT's reply, an internal note only IT can see, and a red bar showing it's a day overdue.",
+        "practised": [
+            ("k-java", "servlets, filters, sessions, and JDBC with prepared statements and transactions"),
+            ("k-ase", "layers with one job each, a status workflow, optimistic locking, schema migrations"),
+            ("k-testing", "unit, database and end-to-end HTTP tests, run on two databases, with a clock tests can move"),
+            ("g-security", "password storage, lockout, least privilege, CSRF, XSS and injection defences"),
+            ("g-sysadmin", "how an IT team triages, assigns and tracks work against service targets"),
+        ],
+        "limits": [
+            "No email notifications or attachments yet; people check the site for replies.",
+            "The login lockout lives in memory on one server, so a restart clears it.",
+            "Public holidays are listed in the settings, so moveable ones like Eid need adding each year.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/helpdesk"), ("Click through the demo", SITE + "/helpdesk/demo/")],
     },
     {
         "slug": "food-price-forecasting",
