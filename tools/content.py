@@ -734,6 +734,7 @@ PROJECTS = [
             "0 problems"
         ),
         "image": "kenya-fuel-tracker",
+        "caption": ("Open the live dashboard", ", rebuilt from real EPRA and KNBS figures whenever they change."),
         "image_alt": "The top of the dashboard: Nairobi's petrol at KES 223.96, diesel 224.76 and kerosene 195.24 a litre, each down on last month and up on a year ago, above a step chart of prices since November 2024.",
         "practised": [
             ("c-datasci", "collecting, cleaning and charting public data, and indexing two series to compare them fairly"),
