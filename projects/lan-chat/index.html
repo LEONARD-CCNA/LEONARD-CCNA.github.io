@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lan-chat: Office chat that finds its own server | Leonard Kiprotich</title>
+  <meta name="description" content="Chat rooms and private messages for an office network in plain Java: a multi-client TCP server, a terminal client and UDP server discovery." />
+  <meta name="author" content="Leonard Kiprotich" />
+  <link rel="canonical" href="https://leonard-ccna.github.io/projects/lan-chat/" />
+  <meta name="theme-color" content="#0E1A2E" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="lan-chat: Office chat that finds its own server | Leonard Kiprotich" />
+  <meta property="og:description" content="Chat rooms and private messages for an office network in plain Java: a multi-client TCP server, a terminal client and UDP server discovery." />
+  <meta property="og:url" content="https://leonard-ccna.github.io/projects/lan-chat/" />
+  <meta property="og:image" content="https://leonard-ccna.github.io/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/css/site.css?v=cca8a495ba" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="Leonard Kiprotich, home"><span class="wordmark-led" aria-hidden="true"></span>Leonard Kiprotich</a>
+      <nav aria-label="Sections">
+        <a href="/#network">Network</a>
+        <a href="/#work">Projects</a>
+        <a class="nav-optional" href="/#learning">Learning</a>
+        <a class="nav-optional" href="/#certificates">Certificates</a>
+        <a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <article>
+      <header class="project-hero wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">lan-chat</span></nav>
+        <p class="project-kind"><span class="tag">VLAN 20, Networking</span> Network application</p>
+        <h1>lan-chat</h1>
+        <p class="project-title">Office chat that finds its own server</p>
+        <p class="project-lede">A chat server and terminal client in Java 21 with no libraries. People join rooms, see recent history, send private messages and change nicknames over a line-based protocol on TCP. The client finds the server by broadcasting on the local network, so nobody needs to know its address. Each connection gets virtual threads and its own bounded outbox.</p>
+        <div class="actions"><a class="button button-primary" href="https://github.com/LEONARD-CCNA/lan-chat" target="_blank" rel="noopener">Read the code</a><a class="button" href="https://github.com/LEONARD-CCNA/lan-chat#the-protocol" target="_blank" rel="noopener">Read the protocol</a></div>
+        <dl class="facts"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Built with</dt><dd>Java 21, TCP and UDP sockets, Virtual threads</dd></div><div><dt>Proof</dt><dd>59 JUnit tests that run a real server and talk to it over sockets, and CI on Java 21 and 25, on Linux and Windows, that has two clients chat</dd></div></dl>
+      </header>
+      <div class="wrap project-body">
+        <figure class="shot">
+  <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <img src="/assets/projects/lan-chat.webp" width="1400" height="460" alt="Two terminal windows. Amani says the printer on floor 2 is fixed; Brian joins and sees that message from history, asks if anyone is up for lunch, and gets a private reply from Amani: yes, 1pm at the usual place." loading="lazy" />
+  <figcaption><a href="https://github.com/LEONARD-CCNA/lan-chat#the-protocol" target="_blank" rel="noopener">Read the protocol</a>: both windows are real output from two clients talking through one server.</figcaption>
+</figure><section class="detail"><h2>The problem</h2><div class="detail-body prose"><p>A small office often wants a quick way to talk that stays on its own network and works when the internet is down. Building it is also the clearest way to meet what network servers have to handle: slow clients, floods, dropped connections and people sending things that aren&#x27;t what the protocol expects.</p></div></section><section class="detail"><h2>What it does</h2><div class="detail-body"><ul class="ticks"><li>Rooms with the last 50 messages, private messages, nickname changes and a list of who&#x27;s where.</li><li>Finds the server with a UDP broadcast, the way a printer search finds printers.</li><li>A slow client is disconnected rather than slowing everyone else, and floods get a polite &quot;slow down&quot;.</li><li>Over-long lines, terminal escape codes and forged newlines are stopped before anyone else sees them.</li></ul></div></section><section class="detail"><h2>How it works</h2><div class="detail-body"><ol class="steps"><li><h3>Protocol</h3><p>One UTF-8 line per command or event, such as <code>JOIN #general</code> and <code>MSG #general hello</code>, read with a hard limit on length.</p></li><li><h3>Server</h3><p>One hub holds rooms and people behind one lock; each connection has a reader and a writer virtual thread and a bounded outbox.</p></li><li><h3>Discovery</h3><p>The client broadcasts a question on UDP 4041 on every network it&#x27;s on, and each server answers with its name and port.</p></li></ol></div></section><section class="detail"><h2>Try it</h2><div class="detail-body"><pre class="sample" tabindex="0"><code>$ java -jar lan-chat.jar client --nick brian
+Looking for a chat server on this network...
+Found office-chat at 192.168.1.20:4040
+Connected to office-chat.
+* You joined #general
+[#general 09:12] amani: morning all, the printer on floor 2 is fixed
+In #general: amani, brian</code></pre></div></section><section class="detail"><h2>What I practised</h2><div class="detail-body">
+<table class="practised"><thead><tr><th scope="col">Course</th><th scope="col">Where it shows up</th></tr></thead><tbody><tr><th scope="row"><span class="provider">KCA University</span> Network Programming</th><td>TCP servers and clients, a text protocol, UDP broadcast, timeouts and length limits</td></tr><tr><th scope="row"><span class="provider">KCA University</span> Distributed Systems</th><td>many clients sharing state safely: one lock, message ordering, slow consumers and failure handling</td></tr><tr><th scope="row"><span class="provider">KCA University</span> Software Testing</th><td>integration tests over real sockets, a controllable clock for rate limits, and 20 clients at once</td></tr></tbody></table>
+</div></section><section class="detail"><h2>Known limits</h2><div class="detail-body"><ul class="limits"><li>No encryption or accounts: it&#x27;s for a trusted office network.</li><li>One server: rooms and history live in memory and are lost when it restarts.</li><li>Discovery uses broadcasts, which don&#x27;t cross routers, so remote offices name the server&#x27;s address.</li></ul></div></section>
+      </div>
+    </article>
+    <nav class="pager wrap" aria-label="More projects">
+  <a href="/projects/duka-pos/"><span>Previous</span>Duka POS</a>
+  <a href="/#work"><span>All</span>Projects</a>
+  <a href="/projects/food-price-forecasting/"><span>Next</span>Food price forecasting</a>
+</nav>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Leonard Kiprotich, Nairobi. Built by hand and generated with a small Python script; the source is <a href="https://github.com/LEONARD-CCNA/LEONARD-CCNA.github.io" target="_blank" rel="noopener">on GitHub</a>.</p>
+      <p><a href="mailto:kiprotichleonard263@gmail.com">kiprotichleonard263@gmail.com</a></p>
+    </div>
+  </footer>
+  <script src="/js/site.js?v=557984430e" defer></script>
+</body>
+</html>

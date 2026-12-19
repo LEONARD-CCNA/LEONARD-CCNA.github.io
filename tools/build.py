@@ -22,7 +22,7 @@ VLAN = {v["id"]: v for v in C.VLANS}
 HOSTNAMES = {
     "logsentry": "logsentry", "lan-inventory": "lan-inventory", "ios-config-toolkit": "ios-config-toolkit",
     "endpoint-health": "endpoint-health", "onboard-offboard": "onboard-offboard", "snapback": "snapback",
-    "food-price-forecasting": "food-prices", "hardaudit": "hardaudit", "helpdesk": "helpdesk", "upcheck": "upcheck", "mpesa-analyser": "mpesa-analyser", "kenya-fuel-tracker": "fuel-tracker", "daraja-starter": "daraja", "deadline-tracker": "deadlines", "hikers-home": "hikers-home",
+    "food-price-forecasting": "food-prices", "hardaudit": "hardaudit", "helpdesk": "helpdesk", "upcheck": "upcheck", "mpesa-analyser": "mpesa-analyser", "kenya-fuel-tracker": "fuel-tracker", "daraja-starter": "daraja", "deadline-tracker": "deadlines", "duka-pos": "duka-pos", "lan-chat": "lan-chat", "hikers-home": "hikers-home",
     "support-chatbot": "chatbot", "acilah": "acilah", "first-portfolio": "first-site",
     "mysql-labs": "mysql-labs", "data-science-labs": "ds-labs", "git-assignment": "git-basics",
 }
@@ -138,7 +138,8 @@ def footer(js: list[str]) -> str:
 # ---------------------------------------------------------------- network map
 
 def topology_svg(all_hosts) -> str:
-    W, H = 800, 470
+    tallest = max(sum(1 for h in all_hosts if h["vlan"] == v["id"]) for v in C.VLANS)
+    W, H = 800, max(470, 222 + (tallest - 1) * 40 + 28)
     core_x, core_y = W / 2, 46
     sw_y = 150
     cols = {v["id"]: 80 + i * 160 for i, v in enumerate(C.VLANS)}

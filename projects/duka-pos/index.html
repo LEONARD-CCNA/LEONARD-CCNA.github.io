@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duka POS: A till for a small shop that takes cash and M-Pesa | Leonard Kiprotich</title>
+  <meta name="description" content="A point-of-sale system for a small Kenyan shop: cash and M-Pesa, VAT-inclusive prices, stock, refunds and an end-of-day report." />
+  <meta name="author" content="Leonard Kiprotich" />
+  <link rel="canonical" href="https://leonard-ccna.github.io/projects/duka-pos/" />
+  <meta name="theme-color" content="#0E1A2E" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Duka POS: A till for a small shop that takes cash and M-Pesa | Leonard Kiprotich" />
+  <meta property="og:description" content="A point-of-sale system for a small Kenyan shop: cash and M-Pesa, VAT-inclusive prices, stock, refunds and an end-of-day report." />
+  <meta property="og:url" content="https://leonard-ccna.github.io/projects/duka-pos/" />
+  <meta property="og:image" content="https://leonard-ccna.github.io/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/css/site.css?v=cca8a495ba" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="Leonard Kiprotich, home"><span class="wordmark-led" aria-hidden="true"></span>Leonard Kiprotich</a>
+      <nav aria-label="Sections">
+        <a href="/#network">Network</a>
+        <a href="/#work">Projects</a>
+        <a class="nav-optional" href="/#learning">Learning</a>
+        <a class="nav-optional" href="/#certificates">Certificates</a>
+        <a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <article>
+      <header class="project-hero wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">Duka POS</span></nav>
+        <p class="project-kind"><span class="tag">VLAN 50, Apps and web</span> Point of sale</p>
+        <h1>Duka POS</h1>
+        <p class="project-title">A till for a small shop that takes cash and M-Pesa</p>
+        <p class="project-lede">A till in C# and ASP.NET Core. Cashiers scan items and take cash, M-Pesa or both, and a receipt prints on an 80mm thermal printer. Managers add products, receive deliveries, correct stock counts, give refunds and cash up with a day report. The rules live in their own library, separate from the web pages, and everything is kept in one SQLite file on the shop&#x27;s computer.</p>
+        <div class="actions"><a class="button button-primary" href="https://github.com/LEONARD-CCNA/duka-pos" target="_blank" rel="noopener">Read the code</a><a class="button" href="https://github.com/LEONARD-CCNA/duka-pos#try-it" target="_blank" rel="noopener">Run the demo</a></div>
+        <dl class="facts"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Built with</dt><dd>C#, ASP.NET Core, SQLite</dd></div><div><dt>Proof</dt><dd>84 xUnit tests over the shop&#x27;s rules and the running web app, with every analyser warning treated as an error, on Linux and Windows</dd></div></dl>
+      </header>
+      <div class="wrap project-body">
+        <figure class="shot">
+  <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <img src="/assets/projects/duka-pos.webp" width="1400" height="1036" alt="A till receipt from Duka la Amani for sale 2026-000001: maize flour, cooking oil, sugar and milk, KES 845 paid with KES 500 by M-Pesa and KES 500 in cash, KES 155 change, and the VAT for each class." loading="lazy" />
+  <figcaption><a href="https://github.com/LEONARD-CCNA/duka-pos#try-it" target="_blank" rel="noopener">Run the demo</a>: this receipt came from the running app, for a sale paid partly by M-Pesa and partly in cash.</figcaption>
+</figure><section class="detail"><h2>The problem</h2><div class="detail-body prose"><p>Small shops in Nairobi often run on a notebook and memory: nobody knows what&#x27;s in stock, the drawer never quite matches, and one M-Pesa message can be shown twice. A till that keeps the stock, the money and the VAT straight fixes that without a monthly subscription.</p></div></section><section class="detail"><h2>What it does</h2><div class="detail-body"><ul class="ticks"><li>Cash, M-Pesa or both, with change given only in cash and each M-Pesa code accepted for one sale only.</li><li>Stock checked when an item is scanned and again at payment; every stock change kept with its reason.</li><li>VAT taken out of VAT-inclusive prices by class, so the day report matches the receipts to the cent.</li><li>Staff PINs stored as salted hashes, a lockout after five wrong PINs, and an audit log of refunds and price changes.</li></ul></div></section><section class="detail"><h2>How it works</h2><div class="detail-body"><ol class="steps"><li><h3>Rules</h3><p>One Store class holds every operation, checks the signed-in person may do it, and runs it as a single database transaction.</p></li><li><h3>Money</h3><p>Amounts are decimal in C# and whole cents in SQLite, and time comes from an injected clock, so tests can sell at midnight in Nairobi.</p></li><li><h3>Pages</h3><p>Razor Pages with cookie sign-in, anti-forgery tokens and a redirect after every form, so a refresh never repeats a sale.</p></li></ol></div></section><section class="detail"><h2>Try it</h2><div class="detail-body"><pre class="sample" tabindex="0"><code>TOTAL                         KES 845.00
+4 items
+M-Pesa TLK3Q9XB2M                 500.00
+Cash                              500.00
+Change                            155.00
+----------------------------------------
+A 16% on 570.00                VAT 78.62
+Z 0% on 210.00                  VAT 0.00
+E exempt on 65.00               VAT 0.00</code></pre></div></section><section class="detail"><h2>What I practised</h2><div class="detail-body">
+<table class="practised"><thead><tr><th scope="col">Course</th><th scope="col">Where it shows up</th></tr></thead><tbody><tr><th scope="row"><span class="provider">KCA University</span> Advanced Application Programming</th><td>a layered .NET application: business rules in a class library, a web front end, dependency injection and configuration</td></tr><tr><th scope="row"><span class="provider">KCA University</span> Software Testing</th><td>a real database per test, a clock the tests control, and the whole web app driven in memory like a browser</td></tr><tr><th scope="row"><span class="provider">Google</span> IT Support: IT Security</th><td>hashed PINs with lockout, role checks in the rules rather than the pages, anti-forgery tokens and a strict content policy</td></tr></tbody></table>
+</div></section><section class="detail"><h2>Known limits</h2><div class="detail-body"><ul class="limits"><li>Not a KRA eTIMS system: VAT-registered businesses still have to issue electronic tax invoices through eTIMS.</li><li>M-Pesa codes are typed in by the cashier and checked for format and reuse, not confirmed with Safaricom.</li><li>Full refunds only, and one shop: SQLite suits one till computer with others connecting in a browser.</li></ul></div></section>
+      </div>
+    </article>
+    <nav class="pager wrap" aria-label="More projects">
+  <a href="/projects/deadline-tracker/"><span>Previous</span>Deadlines</a>
+  <a href="/#work"><span>All</span>Projects</a>
+  <a href="/projects/lan-chat/"><span>Next</span>lan-chat</a>
+</nav>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Leonard Kiprotich, Nairobi. Built by hand and generated with a small Python script; the source is <a href="https://github.com/LEONARD-CCNA/LEONARD-CCNA.github.io" target="_blank" rel="noopener">on GitHub</a>.</p>
+      <p><a href="mailto:kiprotichleonard263@gmail.com">kiprotichleonard263@gmail.com</a></p>
+    </div>
+  </footer>
+  <script src="/js/site.js?v=557984430e" defer></script>
+</body>
+</html>
