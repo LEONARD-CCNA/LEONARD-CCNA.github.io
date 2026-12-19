@@ -749,6 +749,65 @@ PROJECTS = [
         "links": [("Read the code", "https://github.com/LEONARD-CCNA/kenya-fuel-tracker"), ("See the dashboard", SITE + "/kenya-fuel-tracker/")],
     },
     {
+        "slug": "daraja-starter",
+        "repo": "daraja-starter",
+        "name": "daraja-starter",
+        "title": "Taking M-Pesa payments without trusting what you can't check",
+        "vlan": 50,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Payments API",
+        "oneliner": "Takes M-Pesa payments through Safaricom's Daraja API: STK Push, callbacks checked before they count, and lost callbacks reconciled.",
+        "summary": (
+            "A small server and checkout page for M-Pesa Express (STK Push). It sends the PIN prompt, settles each "
+            "payment from Safaricom's callback exactly once, confirms \"paid\" with Daraja's own status query in "
+            "production, and settles payments whose callback never came. TypeScript on Node 22 with no dependencies, "
+            "SQLite for storage, and a fake Daraja so the whole flow runs without a Safaricom account."
+        ),
+        "why": (
+            "Most STK Push examples stop at sending the request and printing the callback. In a real shop the callback "
+            "isn't signed, so anyone who learns the URL can post \"paid\"; it can get lost while the server is down; "
+            "customers tap Pay twice; and prompts get abandoned. Each of those costs a small business money or a customer."
+        ),
+        "proof": "41 tests against a fake Daraja, including Safaricom's own password example, and CI on Node 22 and 24 that pays through the demo",
+        "tests": 41,
+        "ci": True,
+        "stack": ["TypeScript", "Node.js", "SQLite"],
+        "features": [
+            "A secret callback URL, with a forged \"paid\" held for review when Daraja's status query disagrees.",
+            "Each payment settles exactly once, so duplicate callbacks and callbacks racing a status query do no harm.",
+            "Lost callbacks settled by status query, abandoned prompts timed out, and retries made safe with idempotency keys.",
+            "A limit of five requests a minute per address and one open prompt per phone, so the checkout can't be used to spam strangers.",
+        ],
+        "how": [
+            ("Push", "The client caches the OAuth token, builds the password from shortcode, passkey and Nairobi time, and maps Daraja's error codes."),
+            ("Settle", "The raw callback is saved, Safaricom is acknowledged at once, then one SQL update settles the payment only if it is still pending."),
+            ("Reconcile", "Every 15 seconds, payments pending for 30 seconds are checked with the status query; a query never overturns a callback."),
+        ],
+        "sample": (
+            "$ npm run demo\n"
+            "Demo running. Open http://localhost:3000\n"
+            "  The fake Daraja is at http://127.0.0.1:4001; nothing leaves your machine.\n"
+            "\n"
+            "  push sent: payment 17003e76-3426-448b-af6a-bca7002fde17, KES 1 to 254708***149, ws_CO_20261219162418000001\n"
+            "  callback 1 from 127.0.0.1: paid, confirmed"
+        ),
+        "image": "daraja-starter",
+        "image_alt": "The demo checkout, laid out like a till receipt for a KES 1 coffee order and waiting for the customer's PIN, beside a pretend phone asking whether to pay KES 1 to Kibanda Coffee.",
+        "caption": ("Run the demo", ": a fake Daraja plays M-Pesa and a pretend phone answers the prompt, so it needs no Safaricom account."),
+        "practised": [
+            ("g-security", "unsigned webhooks, secrets in URLs, verifying with the source, and logs without phone numbers"),
+            ("k-netprog", "an HTTP API on node:http with timeouts, retries, rate limits and status codes that mean something"),
+            ("k-testing", "a fake of the external service that checks requests like the real one, so tests can play every ending"),
+        ],
+        "limits": [
+            "Only STK Push and its status query; no C2B, B2C or reversals.",
+            "Tested against a fake that follows Safaricom's documentation, not every quirk of the real sandbox.",
+            "One server process: the rate limit lives in memory and SQLite suits one machine.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/daraja-starter"), ("Run the demo", "https://github.com/LEONARD-CCNA/daraja-starter#run-it")],
+    },
+    {
         "slug": "food-price-forecasting",
         "repo": "ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3",
         "name": "Food price forecasting",

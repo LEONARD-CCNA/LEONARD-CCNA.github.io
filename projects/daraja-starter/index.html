@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>daraja-starter: Taking M-Pesa payments without trusting what you can&#x27;t check | Leonard Kiprotich</title>
+  <meta name="description" content="Takes M-Pesa payments through Safaricom&#x27;s Daraja API: STK Push, callbacks checked before they count, and lost callbacks reconciled." />
+  <meta name="author" content="Leonard Kiprotich" />
+  <link rel="canonical" href="https://leonard-ccna.github.io/projects/daraja-starter/" />
+  <meta name="theme-color" content="#0E1A2E" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="daraja-starter: Taking M-Pesa payments without trusting what you can&#x27;t check | Leonard Kiprotich" />
+  <meta property="og:description" content="Takes M-Pesa payments through Safaricom&#x27;s Daraja API: STK Push, callbacks checked before they count, and lost callbacks reconciled." />
+  <meta property="og:url" content="https://leonard-ccna.github.io/projects/daraja-starter/" />
+  <meta property="og:image" content="https://leonard-ccna.github.io/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/assets/fonts/archivo.woff" as="font" type="font/woff" crossorigin />
+  <link rel="stylesheet" href="/css/site.css?v=cca8a495ba" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="Leonard Kiprotich, home"><span class="wordmark-led" aria-hidden="true"></span>Leonard Kiprotich</a>
+      <nav aria-label="Sections">
+        <a href="/#network">Network</a>
+        <a href="/#work">Projects</a>
+        <a class="nav-optional" href="/#learning">Learning</a>
+        <a class="nav-optional" href="/#certificates">Certificates</a>
+        <a class="nav-contact" href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="project">
+    <article>
+      <header class="project-hero wrap">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">daraja-starter</span></nav>
+        <p class="project-kind"><span class="tag">VLAN 50, Apps and web</span> Payments API</p>
+        <h1>daraja-starter</h1>
+        <p class="project-title">Taking M-Pesa payments without trusting what you can&#x27;t check</p>
+        <p class="project-lede">A small server and checkout page for M-Pesa Express (STK Push). It sends the PIN prompt, settles each payment from Safaricom&#x27;s callback exactly once, confirms &quot;paid&quot; with Daraja&#x27;s own status query in production, and settles payments whose callback never came. TypeScript on Node 22 with no dependencies, SQLite for storage, and a fake Daraja so the whole flow runs without a Safaricom account.</p>
+        <div class="actions"><a class="button button-primary" href="https://github.com/LEONARD-CCNA/daraja-starter" target="_blank" rel="noopener">Read the code</a><a class="button" href="https://github.com/LEONARD-CCNA/daraja-starter#run-it" target="_blank" rel="noopener">Run the demo</a></div>
+        <dl class="facts"><div><dt>Year</dt><dd>2026</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Built with</dt><dd>TypeScript, Node.js, SQLite</dd></div><div><dt>Proof</dt><dd>41 tests against a fake Daraja, including Safaricom&#x27;s own password example, and CI on Node 22 and 24 that pays through the demo</dd></div></dl>
+      </header>
+      <div class="wrap project-body">
+        <figure class="shot">
+  <div class="shot-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+  <img src="/assets/projects/daraja-starter.webp" width="1400" height="1050" alt="The demo checkout, laid out like a till receipt for a KES 1 coffee order and waiting for the customer&#x27;s PIN, beside a pretend phone asking whether to pay KES 1 to Kibanda Coffee." loading="lazy" />
+  <figcaption><a href="https://github.com/LEONARD-CCNA/daraja-starter#run-it" target="_blank" rel="noopener">Run the demo</a>: a fake Daraja plays M-Pesa and a pretend phone answers the prompt, so it needs no Safaricom account.</figcaption>
+</figure><section class="detail"><h2>The problem</h2><div class="detail-body prose"><p>Most STK Push examples stop at sending the request and printing the callback. In a real shop the callback isn&#x27;t signed, so anyone who learns the URL can post &quot;paid&quot;; it can get lost while the server is down; customers tap Pay twice; and prompts get abandoned. Each of those costs a small business money or a customer.</p></div></section><section class="detail"><h2>What it does</h2><div class="detail-body"><ul class="ticks"><li>A secret callback URL, with a forged &quot;paid&quot; held for review when Daraja&#x27;s status query disagrees.</li><li>Each payment settles exactly once, so duplicate callbacks and callbacks racing a status query do no harm.</li><li>Lost callbacks settled by status query, abandoned prompts timed out, and retries made safe with idempotency keys.</li><li>A limit of five requests a minute per address and one open prompt per phone, so the checkout can&#x27;t be used to spam strangers.</li></ul></div></section><section class="detail"><h2>How it works</h2><div class="detail-body"><ol class="steps"><li><h3>Push</h3><p>The client caches the OAuth token, builds the password from shortcode, passkey and Nairobi time, and maps Daraja&#x27;s error codes.</p></li><li><h3>Settle</h3><p>The raw callback is saved, Safaricom is acknowledged at once, then one SQL update settles the payment only if it is still pending.</p></li><li><h3>Reconcile</h3><p>Every 15 seconds, payments pending for 30 seconds are checked with the status query; a query never overturns a callback.</p></li></ol></div></section><section class="detail"><h2>Try it</h2><div class="detail-body"><pre class="sample" tabindex="0"><code>$ npm run demo
+Demo running. Open http://localhost:3000
+  The fake Daraja is at http://127.0.0.1:4001; nothing leaves your machine.
+
+  push sent: payment 17003e76-3426-448b-af6a-bca7002fde17, KES 1 to 254708***149, ws_CO_20261219162418000001
+  callback 1 from 127.0.0.1: paid, confirmed</code></pre></div></section><section class="detail"><h2>What I practised</h2><div class="detail-body">
+<table class="practised"><thead><tr><th scope="col">Course</th><th scope="col">Where it shows up</th></tr></thead><tbody><tr><th scope="row"><span class="provider">Google</span> IT Support: IT Security</th><td>unsigned webhooks, secrets in URLs, verifying with the source, and logs without phone numbers</td></tr><tr><th scope="row"><span class="provider">KCA University</span> Network Programming</th><td>an HTTP API on node:http with timeouts, retries, rate limits and status codes that mean something</td></tr><tr><th scope="row"><span class="provider">KCA University</span> Software Testing</th><td>a fake of the external service that checks requests like the real one, so tests can play every ending</td></tr></tbody></table>
+</div></section><section class="detail"><h2>Known limits</h2><div class="detail-body"><ul class="limits"><li>Only STK Push and its status query; no C2B, B2C or reversals.</li><li>Tested against a fake that follows Safaricom&#x27;s documentation, not every quirk of the real sandbox.</li><li>One server process: the rate limit lives in memory and SQLite suits one machine.</li></ul></div></section>
+      </div>
+    </article>
+    <nav class="pager wrap" aria-label="More projects">
+  <a href="/projects/kenya-fuel-tracker/"><span>Previous</span>kenya-fuel-tracker</a>
+  <a href="/#work"><span>All</span>Projects</a>
+  <a href="/projects/food-price-forecasting/"><span>Next</span>Food price forecasting</a>
+</nav>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Leonard Kiprotich, Nairobi. Built by hand and generated with a small Python script; the source is <a href="https://github.com/LEONARD-CCNA/LEONARD-CCNA.github.io" target="_blank" rel="noopener">on GitHub</a>.</p>
+      <p><a href="mailto:kiprotichleonard263@gmail.com">kiprotichleonard263@gmail.com</a></p>
+    </div>
+  </footer>
+  <script src="/js/site.js?v=557984430e" defer></script>
+</body>
+</html>
