@@ -808,6 +808,65 @@ PROJECTS = [
         "links": [("Read the code", "https://github.com/LEONARD-CCNA/daraja-starter"), ("Run the demo", "https://github.com/LEONARD-CCNA/daraja-starter#run-it")],
     },
     {
+        "slug": "deadline-tracker",
+        "repo": "deadline-tracker",
+        "name": "Deadlines",
+        "title": "Every CAT, assignment and exam, in the order they're due",
+        "vlan": 50,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Android app",
+        "oneliner": "An Android app that shows students what's due first, warns of busy weeks before they arrive, and reminds them before each deadline.",
+        "summary": (
+            "An Android app in Kotlin and Jetpack Compose for keeping a semester's deadlines in one place. It groups them "
+            "by urgency with plain-word countdowns, shows the next two weeks as a bar per day and calls out busy stretches, "
+            "and reminds you a day and three hours before each one. Room stores everything on the phone and WorkManager "
+            "runs the reminders, with no account and nothing sent anywhere."
+        ),
+        "why": (
+            "A semester is a pile of deadlines from five or six units, each announced in a different class or group chat, "
+            "and they bunch up: three CATs in one week is normal. The app answers three questions at a glance: what's next, "
+            "what's late, and which week is going to be hard."
+        ),
+        "proof": "45 tests on the JVM with Robolectric, from the scheduling rules to the whole app driven through its screens, plus Android lint and an R8 release build on every push",
+        "tests": 45,
+        "ci": True,
+        "stack": ["Kotlin", "Jetpack Compose", "Room", "WorkManager"],
+        "features": [
+            "Groups deadlines into overdue, today, tomorrow, the next 7 days and later, with countdowns like \"in 2 days 4 h\".",
+            "Shows the next two weeks as a bar per day and warns when three deadlines fall within three days.",
+            "Reminds a day and three hours before; finishing, moving or deleting a deadline updates its reminders.",
+            "Colours each unit next to its code, undoes deletes, and works in light and dark themes.",
+        ],
+        "how": [
+            ("Rules", "Groups, countdowns, workload, busy stretches and reminder times are plain Kotlin functions of the deadlines, the time and the time zone."),
+            ("Data", "Room stores units and deadlines, and one repository is the only writer, so saving a deadline always reschedules its reminders."),
+            ("Screens", "Compose screens read ViewModel state; reminders run through WorkManager and check the deadline is still open before notifying."),
+        ],
+        "sample": (
+            "$ ./gradlew testDebugUnitTest\n"
+            "ScheduleTest > today means today in Nairobi, not in UTC PASSED\n"
+            "ScheduleTest > three deadlines within three days make a busy stretch PASSED\n"
+            "RemindersTest > aDeadlineGetsTwoRemindersWithTheRightDelays PASSED\n"
+            "RemindersTest > finishedOrDeletedDeadlinesStayQuiet PASSED\n"
+            "UiTest > deletingOffersUndo PASSED"
+        ),
+        "image": "deadline-tracker",
+        "image_alt": "Two phone screens. The home screen counts down 11 hours 59 minutes to tonight's socket chat lab, shows a two-week bar chart with a busy stretch from Monday to Wednesday in red, and lists overdue, today and next-7-days deadlines. The edit screen shows CAT 2 for unit BSD 3204, due Mon 21 Dec 2026 at 09:00, worth 15%.",
+        "caption": ("See all the screenshots", ", rendered from the app's own screens by its screenshot tests."),
+        "practised": [
+            ("k-ase", "the rules kept in plain functions, one repository as the only writer, and small explicit dependencies"),
+            ("k-testing", "a fixed clock and time zone, in-memory databases, WorkManager's test tools, UI and screenshot tests"),
+            ("k-java", "Kotlin on the JVM: coroutines, flows and the java.time API"),
+        ],
+        "limits": [
+            "One phone only: no sync or backup beyond Android's own app backup.",
+            "Reminder times are fixed at a day and three hours before.",
+            "The APK is signed with a development key, so it's for trying out, not the Play Store.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/deadline-tracker"), ("See all the screenshots", "https://github.com/LEONARD-CCNA/deadline-tracker/tree/main/docs/screenshots")],
+    },
+    {
         "slug": "food-price-forecasting",
         "repo": "ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3",
         "name": "Food price forecasting",
