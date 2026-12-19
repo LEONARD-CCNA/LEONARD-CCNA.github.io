@@ -630,6 +630,65 @@ PROJECTS = [
         "links": [("Read the code", "https://github.com/LEONARD-CCNA/upcheck"), ("Click through the demo", SITE + "/upcheck/")],
     },
     {
+        "slug": "mpesa-analyser",
+        "repo": "mpesa-analyser",
+        "name": "mpesa-analyser",
+        "title": "Where your M-Pesa money went, read from the statement",
+        "vlan": 40,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Data tool",
+        "oneliner": "Reads an M-Pesa statement PDF on your own computer and reports income, spending, charges and Fuliza month by month.",
+        "summary": (
+            "A command-line tool and Python library that reads the full M-Pesa statement PDF, sorts every transaction by "
+            "type and category, and writes a one-file HTML report: income against spending each month, spending by "
+            "category, regular payments, M-Pesa charges, Fuliza, the daily balance and who money goes to. It exports to "
+            "CSV and Excel, and every row is checked against the running balance."
+        ),
+        "why": (
+            "Most Kenyans' money moves through M-Pesa, but the statement is a long PDF of receipts that says nothing about "
+            "where the money went. Spending apps want access to your account. This answers the same questions from the "
+            "statement alone, on your own computer, so nothing private leaves it."
+        ),
+        "proof": "58 tests on Python 3.11 to 3.13, on Linux and Windows, checked against statements generated from a known story",
+        "tests": 58,
+        "ci": True,
+        "stack": ["Python", "pandas", "pdfplumber"],
+        "features": [
+            "Reads both statement layouts by character position, so wrapped cells, negative withdrawals and run-together headers don't break it.",
+            "Checks every row: the previous balance, plus money in, minus money out, must equal the balance shown.",
+            "Leaves Fuliza and savings transfers out of income and spending, and ties each charge to what it was for.",
+            "Editable category rules in TOML, CSV and Excel export, and a report with names hidden for sharing.",
+        ],
+        "how": [
+            ("Read", "pdfplumber gives the characters; the parser drops watermarks, finds the columns from the header and joins wrapped rows."),
+            ("Sort", "The wording of each line gives its type, and rules on names, numbers and accounts give its category."),
+            ("Report", "pandas does the sums; charts are SVG drawn in Python, so the report is one file that works offline."),
+        ],
+        "sample": (
+            "$ mpesa-analyser summary statement.pdf\n"
+            "Read 470 transactions from 14 pages. 464 of 464 balances add up.\n"
+            "\n"
+            "  Income        KES    509,900   (84,816 a month)\n"
+            "  Spending      KES    467,641   (77,787 a month)\n"
+            "  Charges       KES      1,311   (36 charges)\n"
+            "  Fuliza        KES     24,568   (28 times)"
+        ),
+        "image": "mpesa-analyser",
+        "image_alt": "The top of an mpesa-analyser report: KES 77,787 spent a month on average of KES 84,816 coming in, five totals, and a monthly chart of income against spending.",
+        "practised": [
+            ("c-datasci", "cleaning a messy source, exploring it with pandas, and charting it so the numbers are easy to read"),
+            ("k-testing", "synthetic data from a known story, so every total has an exact expected value"),
+            ("g-security", "privacy by design: nothing uploaded, passwords never on the command line, statements kept out of git"),
+        ],
+        "limits": [
+            "Tested on generated statements in two layouts, not on every statement Safaricom has issued.",
+            "Small shops with unusual names stay in \"Other bills and shops\" until you add a rule.",
+            "Fuliza's daily charges aren't separate lines on the statement, so they aren't counted.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/mpesa-analyser"), ("See the demo report", SITE + "/mpesa-analyser/")],
+    },
+    {
         "slug": "food-price-forecasting",
         "repo": "ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3",
         "name": "Food price forecasting",
