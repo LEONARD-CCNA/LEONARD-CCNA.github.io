@@ -569,6 +569,67 @@ PROJECTS = [
         "links": [("Read the code", "https://github.com/LEONARD-CCNA/helpdesk"), ("Click through the demo", SITE + "/helpdesk/demo/")],
     },
     {
+        "slug": "upcheck",
+        "repo": "upcheck",
+        "name": "upcheck",
+        "title": "Uptime monitoring with alerts and a public status page",
+        "vlan": 20,
+        "year": 2026,
+        "team": "Solo",
+        "kind": "Web app",
+        "oneliner": "Checks a business's websites, ports and DNS every minute, alerts when one goes down, and shows customers a status page.",
+        "summary": (
+            "upcheck checks websites, ports and DNS records every minute. A website check looks at the status code, text on "
+            "the page, response time and days left on the TLS certificate. After two failures in a row it alerts Slack, "
+            "Discord or any webhook, and again when the service recovers. Customers get a public status page with 90 days of "
+            "uptime bars and recent incidents. Node.js with no web framework, and MongoDB."
+        ),
+        "why": (
+            "Small businesses usually find out their site is down when a customer phones. A monitor that checks every "
+            "minute and posts to the team's chat turns that into a five-minute fix. A status page saves the same call on "
+            "the customers' side. It also needs to avoid false alarms, so one slow answer never wakes anyone up."
+        ),
+        "proof": "61 tests, run in CI on Node 22 and 24 and again against MongoDB 8.0, plus a Docker Compose smoke test",
+        "tests": 61,
+        "ci": True,
+        "stack": ["Node.js", "MongoDB", "Docker"],
+        "features": [
+            "HTTP, TCP and DNS checks, with expected status codes, required page text and certificate expiry warnings.",
+            "An outage is confirmed after failed checks in a row, but counted from the first failure, so downtime figures are real.",
+            "Maintenance windows, one-off or weekly, that silence alerts and don't count against uptime.",
+            "scrypt password, signed sessions, CSRF tokens, escaping by default and a strict Content-Security-Policy.",
+        ],
+        "how": [
+            ("Checks", "A scheduler runs each monitor on its interval, spread out with jitter and capped at a few at once."),
+            ("State", "A pure function turns each result into the new status, the alerts to send and the incident to open or close."),
+            ("Storage", "Raw checks are kept 14 days by a TTL index; daily roll-ups updated with atomic $inc keep the long history."),
+        ],
+        "sample": (
+            "$ npm run demo\n"
+            "Loading 90 days of demo history...\n"
+            "upcheck demo: http://localhost:3000\n"
+            "\n"
+            "Down  Supplier ordering portal  HTTP 503, expected 200-399\n"
+            "Slow  Customer portal           1410 ms\n"
+            "Up    Online shop               217 ms   99.92% over 30 days"
+        ),
+        "image": "upcheck",
+        "image_alt": "The upcheck monitors page: eight monitors with status, a sparkline of the last hour, uptime and certificate days, with the supplier portal down and tinted red.",
+        "practised": [
+            ("k-netprog", "HTTP, TCP and DNS clients on Node's sockets, timeouts, redirects and TLS certificates"),
+            ("c-itn", "what refused, timed-out and unresolved connections look like at each layer"),
+            ("g-networking", "troubleshooting a service from outside: DNS first, then the port, then the application"),
+            ("g-security", "password hashing, signed sessions, CSRF, output escaping and HMAC-signed webhooks"),
+            ("k-testing", "a pure state machine tested without timers, and one contract test run against two stores"),
+        ],
+        "limits": [
+            "One admin account, with no separate users or roles.",
+            "Checks run from one place, so if upcheck's own connection drops, everything looks down.",
+            "Alerts are webhooks only; there's no email or SMS.",
+        ],
+        "links": [("Read the code", "https://github.com/LEONARD-CCNA/upcheck"), ("Click through the demo", SITE + "/upcheck/")],
+    },
+    {
         "slug": "food-price-forecasting",
         "repo": "ARTIFICIAL-INTELLIGENCE-ASSIGNMENT-3",
         "name": "Food price forecasting",
