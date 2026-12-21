@@ -66,6 +66,10 @@ def main() -> int:
         for ref in p.refs:
             if ref.startswith("/#") and ref[2:] not in home.ids:
                 problems.append(f"{page.relative_to(ROOT)}: no section {ref} on the home page")
+    # The downloadable resume must still agree with the site.
+    sys.path.insert(0, str(ROOT / "tools"))
+    import resume
+    problems += [f"resume: {p}" for p in resume.problems()]
     for line in problems:
         print(line)
     print(f"Checked {len(PAGES)} pages: {len(problems)} problem(s).")

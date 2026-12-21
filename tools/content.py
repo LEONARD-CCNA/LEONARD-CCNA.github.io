@@ -16,7 +16,7 @@ PERSON = {
         "networking and data analysis. I build tools that keep small offices safe and running, "
         "and Android and web apps that are useful in Kenya."
     ),
-    "status": "Open to IT support, data analyst and junior developer roles",
+    "status": "Open to an industrial attachment from January 2027 and to entry-level IT roles",
     "graduating": "BSc Software Development, KCA University, continuing student",
 }
 
@@ -29,8 +29,8 @@ ABOUT = [
     "At KCA University I moved into software. In 2026 I gave myself a challenge: build and ship 20 apps in "
     "three months. It taught me to scope ruthlessly, to work with Kotlin, React Native, Next.js and "
     "Supabase, and to take an Android app through Google Play's testing process.",
-    "Now I'm turning what I studied into working tools. Each one on this page solves a real problem an "
-    "office in Nairobi has, has its own tests, and runs them on every change.",
+    "Now I'm turning what I studied into working tools. Each one solves a real problem for an office, a shop "
+    "or a student in Kenya, has its own tests, and runs them on every change.",
 ]
 
 # The network map groups projects into VLANs, the way an office network separates departments.
@@ -136,7 +136,7 @@ PROJECTS = [
         "year": 2026,
         "team": "Solo",
         "kind": "Network tool",
-        "oneliner": "Lists every device on an office network, the services it runs and the risky ones, and what changed since last week.",
+        "oneliner": "Lists every device on an office network, the services it runs and the risky ones, and what changed since the last scan.",
         "summary": (
             "Answers the first questions anyone looking after an office network has to answer: what devices are "
             "on it, what each one runs, and which services shouldn't be there. Run it again next week and it "
@@ -1161,12 +1161,13 @@ SKILLS = [
         "Firewalls, network defense and security monitoring", "Backups, accounts and endpoint security",
     ]),
     ("Data analysis", [
-        "Python and pandas", "SQL and MySQL", "Spreadsheets and pivot tables",
+        "Python and pandas", "SQL with MySQL and SQLite", "Spreadsheets and pivot tables",
         "Cleaning, visualising and reporting on data", "Time-series forecasting",
     ]),
     ("Software development", [
-        "Python, PowerShell and Bash", "Kotlin and Jetpack Compose", "React Native, Expo and Next.js",
-        "Django, Node.js and Express", "Supabase, Git and GitHub Actions", "Automated testing with pytest",
+        "Python, Java, Kotlin, C# and TypeScript", "PowerShell and Bash scripting", "Android with Jetpack Compose and Room",
+        "ASP.NET Core, Java Servlets, Node.js and Django", "TCP and UDP sockets", "React Native, Expo, Next.js and Supabase",
+        "Automated tests with pytest, JUnit and xUnit", "Git, GitHub Actions and Docker",
     ]),
 ]
 

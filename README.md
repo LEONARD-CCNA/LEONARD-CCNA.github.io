@@ -12,6 +12,9 @@ The portfolio of **Leonard Kiprotich**: IT support, networking, data and softwar
 - **A working terminal.** Try `help`, `show vlan brief`, `ping snapback`, `traceroute ios-config-toolkit` or `contact`. Pings and traceroutes send a packet across the map.
 - **A page for every project**: the problem, what it does, how it works, how to run it, which courses it puts into practice, and its known limits.
 - **Where each project comes from**: every KCA University, Cisco and Google course linked to the projects that use it.
+- **A resume to download**, built from the same facts as the site so the two can't disagree.
+
+Each VLAN has its own patch-cable colour (red for security, blue for networking, yellow for IT support, pink for data, cyan for apps), and it follows a project from the map to its card and its page.
 
 ## How it's built
 
@@ -20,7 +23,8 @@ Plain HTML, CSS and JavaScript, with no framework and nothing to install for vis
 ```text
 tools/content.py   everything the site says: projects, courses, skills, certificates
 tools/build.py     turns it into index.html, 404.html and projects/<name>/index.html
-tools/check.py     checks every local link, image and id
+tools/check.py     checks every local link, image and id, and that the resume still matches the site
+tools/resume.py    prints the resume to assets/Leonard-Kiprotich-Resume.pdf (needs Google Chrome)
 css/site.css       the design
 js/site.js         Nairobi clock, project filters, "Copy email"
 js/console.js      the network map and the terminal
@@ -36,6 +40,7 @@ Fonts (Archivo and IBM Plex Mono, both under the SIL Open Font License) are serv
 # edit tools/content.py, then:
 pip install pillow
 python tools/build.py
+python tools/resume.py         # when projects, test counts or the status change
 python tools/check.py
 python -m http.server 8000     # open http://localhost:8000
 ```

@@ -17,6 +17,7 @@ import content as C
 
 ROOT = Path(__file__).resolve().parent.parent
 VLAN = {v["id"]: v for v in C.VLANS}
+RESUME = "/assets/Leonard-Kiprotich-Resume.pdf"
 
 # Host names on the network map and in the terminal.
 HOSTNAMES = {
@@ -147,11 +148,11 @@ def topology_svg(all_hosts) -> str:
              '<g class="links" aria-hidden="true">']
     by_vlan = {v["id"]: [h for h in all_hosts if h["vlan"] == v["id"]] for v in C.VLANS}
     for vid, cx in cols.items():
-        parts.append(f'<path class="link link-uplink" id="up-{vid}" d="M{core_x},{core_y + 18} L{cx},{sw_y - 18}" />')
+        parts.append(f'<path class="link link-uplink" id="up-{vid}" data-cable="{VLAN[vid]["key"]}" d="M{core_x},{core_y + 18} L{cx},{sw_y - 18}" />')
         hs = by_vlan[vid]
         bx = cx - 58
         last = 222 + (len(hs) - 1) * 40
-        parts.append(f'<path class="link link-bus" d="M{bx},{sw_y + 18} L{bx},{last}" />')
+        parts.append(f'<path class="link link-bus" data-cable="{VLAN[vid]["key"]}" d="M{bx},{sw_y + 18} L{bx},{last}" />')
     parts.append("</g>")
     # core router
     parts.append(f'''<g class="core" aria-hidden="true">
@@ -160,7 +161,7 @@ def topology_svg(all_hosts) -> str:
 </g>''')
     for v in C.VLANS:
         cx = cols[v["id"]]
-        parts.append(f'''<g class="switch" data-vlan="{v["id"]}" aria-hidden="true">
+        parts.append(f'''<g class="switch" data-vlan="{v["id"]}" data-cable="{v["key"]}" aria-hidden="true">
 <rect x="{cx - 64}" y="{sw_y - 18}" width="128" height="36" rx="4" />
 <text class="sw-id" x="{cx}" y="{sw_y - 2}" text-anchor="middle">VLAN {v["id"]}</text>
 <text class="sw-name" x="{cx}" y="{sw_y + 12}" text-anchor="middle">{e(v["name"])}</text>
@@ -172,7 +173,7 @@ def topology_svg(all_hosts) -> str:
             label = f'{h["name"]}: {h["oneliner"]}'
             parts.append(f'''<a class="{cls}" href="{e(h["url"])}"{ext(h["url"])} data-host="{e(h["host"])}" data-vlan="{v["id"]}" aria-label="{e(label)}">
 <rect class="host-hit" x="{bx - 12}" y="{y - 15}" width="132" height="30" rx="4" />
-<path class="link link-stub" d="M{bx},{y} L{bx + 6},{y}" />
+<path class="link link-stub" data-cable="{v["key"]}" d="M{bx},{y} L{bx + 6},{y}" />
 <circle class="host-led" cx="{bx + 6}" cy="{y}" r="6" />
 <text x="{bx + 20}" y="{y + 4}">{e(h["host"])}</text>
 </a>''')
@@ -189,7 +190,7 @@ def topology_tree(all_hosts) -> str:
             f'<span class="tree-led" aria-hidden="true"></span><span class="tree-name">{e(h["host"])}</span>'
             f'<span class="tree-desc">{e(h["oneliner"])}</span></a></li>'
             for h in all_hosts if h["vlan"] == v["id"])
-        rows.append(f'<li><p class="tree-vlan"><span>VLAN {v["id"]}</span> {e(v["name"])}</p><ul>{items}</ul></li>')
+        rows.append(f'<li data-cable="{v["key"]}"><p class="tree-vlan"><span>VLAN {v["id"]}</span> {e(v["name"])}</p><ul>{items}</ul></li>')
     return f'<ul class="map-tree" aria-label="Projects by VLAN">{"".join(rows)}</ul>'
 
 
@@ -302,19 +303,19 @@ def build_home(css_v: str, js_v: str) -> str:
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-text">
+        <p class="availability"><span class="led led-up" aria-hidden="true"></span>{e(C.PERSON["status"])}</p>
         <h1 id="hero-title">{e(C.PERSON["headline"])}</h1>
         <p class="hero-lede">{e(C.PERSON["lede"])}</p>
         <div class="actions">
-          <a class="button button-primary" href="#work">See the projects</a>
+          <a class="button button-primary" href="{RESUME}" download>Download my resume<span class="button-note">PDF, 2 pages</span></a>
+          <a class="button" href="#work">See the projects</a>
           <a class="button" href="mailto:{C.EMAIL}">Email me</a>
-          <a class="button" href="{C.GITHUB}" target="_blank" rel="noopener">GitHub</a>
-          <a class="button" href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
         </div>
+        <p class="hero-links"><a href="{C.GITHUB}" target="_blank" rel="noopener">GitHub</a><a href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a></p>
       </div>
       <aside class="id-card" aria-label="At a glance">
         <img src="/assets/leonard.jpg" width="640" height="800" alt="Portrait of Leonard Kiprotich" />
         <dl class="id-rows">
-          <div><dt>Status</dt><dd><span class="led led-up" aria-hidden="true"></span>{e(C.PERSON["status"])}</dd></div>
           <div><dt>Location</dt><dd>Nairobi, Kenya</dd></div>
           <div><dt>Local time</dt><dd><time id="nairobi-time">EAT, UTC+3</time></dd></div>
           <div><dt>Studies</dt><dd>{e(C.PERSON["graduating"])}</dd></div>
@@ -333,7 +334,7 @@ def build_home(css_v: str, js_v: str) -> str:
             <p class="console-name">leokip-core</p>
             <p><span class="led led-up" aria-hidden="true"></span>{n_hosts} hosts up</p>
             <p>{len(C.VLANS)} VLANs</p>
-            <p class="console-optional">{n_ci} test or build on every push</p>
+            <p class="console-optional">{n_ci} tested or built on every push</p>
           </div>
           <div class="console-body">
             <figure class="map">
@@ -421,10 +422,11 @@ def build_home(css_v: str, js_v: str) -> str:
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
         <h2 id="contact-title">Let's talk</h2>
-        <p class="contact-lede">I'm looking for IT support, data analyst and junior developer roles in Nairobi or remote. Email is the fastest way to reach me.</p>
+        <p class="contact-lede">I'm looking for an industrial attachment from January 2027, and for entry-level IT support, data and developer roles in Nairobi or remote. Email is the fastest way to reach me.</p>
         <p class="contact-email"><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p>
         <div class="actions">
           <button type="button" class="button button-primary copy" data-copy="{C.EMAIL}">Copy email</button>
+          <a class="button" href="{RESUME}" download>Download my resume</a>
           <a class="button" href="{C.LINKEDIN}" target="_blank" rel="noopener">LinkedIn</a>
           <a class="button" href="{C.GITHUB}" target="_blank" rel="noopener">GitHub</a>
         </div>
@@ -485,7 +487,7 @@ def build_project(p, prev_p, next_p, css_v: str, js_v: str) -> str:
 
     title = f'{p["name"]}: {p["title"]} | Leonard Kiprotich'
     return head(title, p["oneliner"], path, css_v) + header(False) + f"""
-  <main id="main" class="project">
+  <main id="main" class="project" data-cable="{v["key"]}">
     <article>
       <header class="project-hero wrap">
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/#work">Projects</a><span aria-hidden="true">/</span><span aria-current="page">{e(p["name"])}</span></nav>
