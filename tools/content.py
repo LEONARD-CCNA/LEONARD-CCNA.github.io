@@ -5,7 +5,7 @@ Text is plain: it is escaped when the pages are built. `backticks` become inline
 
 SITE = "https://leonard-ccna.github.io"
 GITHUB = "https://github.com/LEONARD-CCNA"
-LINKEDIN = "https://www.linkedin.com/in/leonardkiprotich-87664a352"
+LINKEDIN = "https://www.linkedin.com/in/leonard-kiprotich-87664a352/"
 EMAIL = "kiprotichleonard263@gmail.com"
 
 PERSON = {

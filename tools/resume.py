@@ -119,7 +119,7 @@ def html() -> str:
         f'<a href="mailto:{e(C.EMAIL)}">{e(C.EMAIL)}</a>',
         f'<a href="{e(C.SITE)}">{e(C.SITE.removeprefix("https://"))}</a>',
         f'<a href="{e(C.GITHUB)}">{e(C.GITHUB.removeprefix("https://"))}</a>',
-        f'<a href="{e(C.LINKEDIN)}">{e(C.LINKEDIN.removeprefix("https://www."))}</a>',
+        f'<a href="{e(C.LINKEDIN)}">{e(C.LINKEDIN.removeprefix("https://www.").rstrip("/"))}</a>',
     ])
     profile = (
         "BSc Software Development student at KCA University, with a background in IT support, networking and data "
