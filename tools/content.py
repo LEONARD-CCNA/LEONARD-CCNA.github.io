@@ -17,7 +17,7 @@ PERSON = {
         "and Android and web apps that are useful in Kenya."
     ),
     "status": "Open to IT support, data analyst and junior developer roles",
-    "graduating": "BSc Software Development, KCA University, December 2026",
+    "graduating": "BSc Software Development, KCA University, continuing student",
 }
 
 ABOUT = [
@@ -1171,7 +1171,7 @@ SKILLS = [
 ]
 
 EDUCATION = [
-    ("2024 to 2026", "BSc Software Development", "KCA University, Nairobi. Graduating December 2026."),
+    ("2024 to now", "BSc Software Development", "KCA University, Nairobi. Continuing student."),
     ("2024 to 2025", "Cisco Networking Academy",
      "The full CCNA course series, plus Network Defense, Data Analytics Essentials and Introduction to Data Science."),
     ("2025", "Google certificates on Coursera",
