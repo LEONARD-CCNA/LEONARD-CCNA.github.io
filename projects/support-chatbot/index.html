@@ -43,15 +43,17 @@
         <p class="project-kind"><span class="tag">VLAN 50, Apps and web</span> Web app</p>
         <h1>Support chatbot</h1>
         <p class="project-title">A customer support chatbot</p>
-        <p class="project-lede">A support assistant for a small service business. It answers questions about bookings, pricing, refunds and consultations through a simple web chat, and it can take a booking when a customer types a date.</p>
+        <p class="project-lede">A support assistant for a small service business. It answers questions about bookings, pricing, refunds and consultations through a simple web chat, and it holds a short conversation to take a booking: it asks for a date, understands the answer and refuses one that can&#x27;t be right.</p>
         <div class="actions"><a class="button button-primary" href="https://github.com/LEONARD-CCNA/JAVASCRIPT" target="_blank" rel="noopener">Read the code</a></div>
-        <dl class="facts"><div><dt>Year</dt><dd>2024</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Built with</dt><dd>Node.js, Express, JavaScript</dd></div><div><dt>Proof</dt><dd>Small JSON API another front end can reuse</dd></div></dl>
+        <dl class="facts"><div><dt>Year</dt><dd>2024</dd></div><div><dt>Team</dt><dd>Solo</dd></div><div><dt>Built with</dt><dd>Node.js, Express, JavaScript, node:test</dd></div><div><dt>Proof</dt><dd>15 tests, from reading dates to the server&#x27;s limits, run in CI on Node 20, 22 and 24</dd></div></dl>
       </header>
       <div class="wrap project-body">
-        <section class="detail"><h2>The problem</h2><div class="detail-body prose"><p>Most questions a small business gets are the same ten questions. Answering them instantly frees people for the ones that need a person.</p></div></section><section class="detail"><h2>What it does</h2><div class="detail-body"><ul class="ticks"><li>Whole-word matching, so &quot;hi&quot; doesn&#x27;t fire inside words like &quot;this&quot; or &quot;shipping&quot;.</li><li>A booking flow that picks up a date written as YYYY-MM-DD.</li><li>Replies are rendered as plain text, so nothing a user types can run as code on the page.</li></ul></div></section><section class="detail"><h2>The API</h2><div class="detail-body"><pre class="sample" tabindex="0"><code>POST /message
-{ &quot;message&quot;: &quot;I want to book on 2026-12-24&quot; }
-
-{ &quot;reply&quot;: &quot;Great! I have noted your booking for 2026-12-24. ...&quot; }</code></pre></div></section>
+        <section class="detail"><h2>The problem</h2><div class="detail-body prose"><p>Most questions a small business gets are the same ten questions. Answering them instantly frees people for the ones that need a person.</p></div></section><section class="detail"><h2>What it does</h2><div class="detail-body"><ul class="ticks"><li>Whole-word matching, so &quot;hi&quot; doesn&#x27;t fire inside words like &quot;this&quot; or &quot;shipping&quot;.</li><li>Reads dates the way people write them: 24 December, 24/12/2026, tomorrow or next Friday.</li><li>Replies are rendered as plain text, so nothing a user types can run as code on the page, backed by a content security policy and a rate limit.</li><li>The server keeps nothing between messages, so it can restart without anyone losing their place.</li></ul></div></section><section class="detail"><h2>How it works</h2><div class="detail-body"><ol class="steps"><li><h3>Rules</h3><p>Each topic is a list of words and an answer, checked in order, so the more specific question wins.</p></li><li><h3>Conversation</h3><p>The answer says what the bot is waiting for, and the page sends that back with the next message.</p></li><li><h3>Dates</h3><p>Dates are plain calendar days, and today is worked out in Nairobi time wherever the server runs.</p></li></ol></div></section><section class="detail"><h2>The API</h2><div class="detail-body"><pre class="sample" tabindex="0"><code>You:      I want to book an appointment
+Support:  What date would you like for your booking?
+You:      31/02/2027
+Support:  That date isn&#x27;t in the calendar. What other date would suit you?
+You:      24 January
+Support:  Thank you. I&#x27;ve noted your booking for Sunday 24 January 2027.</code></pre></div></section><section class="detail"><h2>Known limits</h2><div class="detail-body"><ul class="limits"><li>A demo of the conversation: bookings aren&#x27;t saved, and the contact details are placeholders.</li><li>It follows rules rather than a language model, so it only knows the topics it was given.</li></ul></div></section>
       </div>
     </article>
     <nav class="pager wrap" aria-label="More projects">

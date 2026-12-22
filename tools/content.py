@@ -84,12 +84,12 @@ PROJECTS = [
             "is too much for a small office. LogSentry is a small, readable detector that turns a night of logs "
             "into a short list of incidents, ranked by how worried you should be."
         ),
-        "proof": "37 tests, CI on every push",
-        "tests": 37,
+        "proof": "48 tests, CI on every push",
+        "tests": 48,
         "ci": True,
         "stack": ["Python standard library", "pytest", "GitHub Actions"],
         "features": [
-            "Groups events from one source into incidents, so five failed logins in a minute raise an alert while five spread over a day don't.",
+            "Groups events from one source into incidents, so five failed logins in a minute raise an alert while five spread over a day don't. Guessing shared out between many addresses is caught too.",
             "Flags the most dangerous case on its own: a login that succeeds after a brute force, which means an account should be treated as compromised.",
             "Writes a self-contained HTML report that escapes every log field, because log lines are written by the attacker.",
             "Exits with status 2 on a critical alert, so it can run from cron and wake someone up.",
@@ -147,14 +147,14 @@ PROJECTS = [
             "plugged in, so a forgotten Telnet switch or an open database goes unnoticed for years. "
             "lan-inventory makes that list in a minute, without admin rights, and keeps it up to date."
         ),
-        "proof": "36 tests against real servers, CI on every push",
-        "tests": 36,
+        "proof": "39 tests against real servers, CI on every push",
+        "tests": 39,
         "ci": True,
         "stack": ["Python", "asyncio", "sockets", "GitHub Actions"],
         "features": [
             "Finds devices with plain TCP connections, no admin rights needed. A refused connection still proves a device is there, and the ARP table catches devices whose firewall drops everything.",
             "Reads service greetings to spot SSH on unusual ports, and flags Telnet, open databases, VNC and Remote Desktop with advice on fixing each one.",
-            "Compares two scans and lists new devices, opened ports and closed ports.",
+            "Compares two scans and lists new devices, opened and closed ports, and devices that only changed address.",
             "Refuses public addresses and oversized ranges by default, so it can't be pointed at someone else's network by mistake.",
         ],
         "how": [
@@ -211,8 +211,8 @@ PROJECTS = [
             "doesn't, and nobody notices Telnet is still on. Generating every config from one checked file means "
             "the whole network follows the same baseline, and auditing the old configs shows what needs fixing."
         ),
-        "proof": "Every generated config scores 100 on its own audit; 38 tests",
-        "tests": 38,
+        "proof": "Every generated config scores 100 on its own audit; 44 tests",
+        "tests": 44,
         "ci": True,
         "stack": ["Python", "Jinja2", "YAML", "Cisco IOS", "GitHub Actions"],
         "features": [
@@ -265,15 +265,15 @@ PROJECTS = [
             "Checks a Windows or Linux machine for the problems IT support gets called about and the security "
             "gaps to close first: a full disk, missing updates, a firewall that's off, old antivirus definitions, "
             "an unencrypted laptop, Telnet-era remote access, too many admins. Every finding says how to fix it. "
-            "Run it on each machine and it combines them into one office-wide report."
+            "Run it on each machine and it combines them into one office-wide report, or run it later to see what changed."
         ),
         "why": (
             "In a small office, IT support usually finds out a disk is full or a laptop is unencrypted when "
             "something has already gone wrong. endpoint-health checks every machine the same way, every day, "
             "and puts the riskiest machines at the top of one report."
         ),
-        "proof": "89 tests, and CI runs it for real on Ubuntu and Windows Server",
-        "tests": 89,
+        "proof": "95 tests, and CI runs it for real on Ubuntu and Windows Server",
+        "tests": 95,
         "ci": True,
         "stack": ["Python", "PowerShell", "GitHub Actions"],
         "features": [
@@ -337,12 +337,12 @@ PROJECTS = [
             "access, a new starter waits two days for a login, and a person who changed department keeps "
             "everything they ever had. Here HR's list is the input, the policy decides access, and every step is logged."
         ),
-        "proof": "61 tests; CI manages real accounts over four simulated days",
-        "tests": 61,
+        "proof": "65 tests; CI manages real accounts over four simulated days",
+        "tests": 65,
         "ci": True,
         "stack": ["Python", "PowerShell", "Active Directory", "Linux"],
         "features": [
-            "It refuses rather than guesses: a cut-off staff list, an unknown department, a new admin grant or a deletion all stop the run until a person approves.",
+            "It refuses rather than guesses: a cut-off staff list, an unknown department, a new admin grant or a deletion all stop the run until a person approves. An account is only deleted once that person's files are safely archived.",
             "Commands run without a shell and names are checked first, so a staff name can't inject a command.",
             "Passwords never appear in a plan, report or log. New starters get a temporary password they must change at first login.",
             "For Active Directory it writes a PowerShell script that lists every step and changes nothing until it's run with -Apply.",
@@ -397,14 +397,14 @@ PROJECTS = [
             "turns out to be weeks old, or ransomware has already encrypted its only copy. snapback makes copies "
             "cheap, keeps old versions so you can go back to before the problem started, and checks they can really be restored."
         ),
-        "proof": "69 tests; CI restores from simulated ransomware on Ubuntu and Windows",
-        "tests": 69,
+        "proof": "73 tests; CI restores from simulated ransomware on Ubuntu and Windows",
+        "tests": 73,
         "ci": True,
         "stack": ["Python", "AES-256-GCM", "Windows and Linux"],
         "features": [
             "Data is cut into chunks named by a keyed hash, so a file stored twice costs nothing and a stolen backup drive reveals nothing.",
             "Restores are checked against the checksum taken at backup time and never write outside the target, even from a tampered snapshot.",
-            "One folder can be put back in place after ransomware, from the last snapshot before the attack.",
+            "One folder can be put back in place after ransomware, from the last snapshot before the attack, and one file can be found across every backup.",
             "Nothing is half-written: an interrupted backup leaves the repository exactly as it was.",
         ],
         "how": [
@@ -459,8 +459,8 @@ PROJECTS = [
             "hundreds of settings, and checking one against a server by hand takes a day. hardaudit does it in seconds "
             "and fixes the safe ones the same way every time."
         ),
-        "proof": "75 tests; CI audits, fixes and re-audits a real Ubuntu machine and three distributions",
-        "tests": 75,
+        "proof": "77 tests; CI audits, fixes and re-audits a real Ubuntu machine and three distributions",
+        "tests": 77,
         "ci": True,
         "stack": ["Python", "Bash", "Linux"],
         "features": [
@@ -528,12 +528,12 @@ PROJECTS = [
             "Friday isn't four hours overdue by Friday night. HelpDesk times everything in working hours, like a real "
             "service desk."
         ),
-        "proof": "75 tests, run in CI on H2 and again on MySQL 8.4, plus a Docker Compose smoke test",
-        "tests": 75,
+        "proof": "78 tests, run in CI on H2 and again on MySQL 8.4, plus a Docker Compose smoke test",
+        "tests": 78,
         "ci": True,
         "stack": ["Java", "Jakarta Servlets", "Tomcat", "MySQL", "Docker"],
         "features": [
-            "Deadlines in working hours: evenings, weekends and listed holidays don't count, and the clock stops while a ticket waits on the requester.",
+            "Deadlines in working hours: evenings, weekends and Kenya's public holidays don't count, and the clock stops while a ticket waits on the requester.",
             "Staff see only their own tickets; asking for someone else's gets the same \"not found\" as a ticket that doesn't exist.",
             "PBKDF2 passwords, account lockout, CSRF tokens, a new session at login, and pages that escape every value by default.",
             "Two agents editing one ticket: the second is told and shown the latest, instead of silently overwriting the first.",
@@ -566,7 +566,7 @@ PROJECTS = [
         "limits": [
             "No email notifications or attachments yet; people check the site for replies.",
             "The login lockout lives in memory on one server, so a restart clears it.",
-            "Public holidays are listed in the settings, so moveable ones like Eid need adding each year.",
+            "Kenya's fixed holidays and Easter are worked out, but Idd-ul-Fitr and days declared by the government need adding each year.",
         ],
         "links": [("Read the code", "https://github.com/LEONARD-CCNA/helpdesk"), ("Click through the demo", SITE + "/helpdesk/demo/")],
     },
@@ -583,7 +583,7 @@ PROJECTS = [
         "summary": (
             "upcheck checks websites, ports and DNS records every minute. A website check looks at the status code, text on "
             "the page, response time and days left on the TLS certificate. After two failures in a row it alerts Slack, "
-            "Discord or any webhook, and again when the service recovers. Customers get a public status page with 90 days of "
+            "Discord or any webhook, reminds you while it lasts if you want, and again when the service recovers. Customers get a public status page with 90 days of "
             "uptime bars and recent incidents. Node.js with no web framework, and MongoDB."
         ),
         "why": (
@@ -591,8 +591,8 @@ PROJECTS = [
             "minute and posts to the team's chat turns that into a five-minute fix. A status page saves the same call on "
             "the customers' side. It also needs to avoid false alarms, so one slow answer never wakes anyone up."
         ),
-        "proof": "61 tests, run in CI on Node 22 and 24 and again against MongoDB 8.0, plus a Docker Compose smoke test",
-        "tests": 61,
+        "proof": "66 tests, run in CI on Node 22 and 24 and again against MongoDB 8.0, plus a Docker Compose smoke test",
+        "tests": 66,
         "ci": True,
         "stack": ["Node.js", "MongoDB", "Docker"],
         "features": [
@@ -652,14 +652,14 @@ PROJECTS = [
             "where the money went. Spending apps want access to your account. This answers the same questions from the "
             "statement alone, on your own computer, so nothing private leaves it."
         ),
-        "proof": "58 tests on Python 3.11 to 3.13, on Linux and Windows, checked against statements generated from a known story",
-        "tests": 58,
+        "proof": "62 tests on Python 3.11 to 3.13, on Linux and Windows, checked against statements generated from a known story",
+        "tests": 62,
         "ci": True,
         "stack": ["Python", "pandas", "pdfplumber"],
         "features": [
             "Reads both statement layouts by character position, so wrapped cells, negative withdrawals and run-together headers don't break it.",
             "Checks every row: the previous balance, plus money in, minus money out, must equal the balance shown.",
-            "Leaves Fuliza and savings transfers out of income and spending, and ties each charge to what it was for.",
+            "Leaves Fuliza, savings transfers and reversed payments out of income and spending, and ties each charge to what it was for.",
             "Editable category rules in TOML, CSV and Excel export, and a report with names hidden for sharing.",
         ],
         "how": [
@@ -711,14 +711,15 @@ PROJECTS = [
             "keeps about two years and nobody lines them up against inflation. This keeps the full record and answers the "
             "questions people actually ask: what does fuel cost in my town, and is it rising faster than everything else?"
         ),
-        "proof": "21 tests on saved copies of each source, CI on Python 3.11 to 3.13, and checks on the real data before every save",
-        "tests": 21,
+        "proof": "22 tests on saved copies of each source, CI on Python 3.11 to 3.13, and checks on the real data before every save",
+        "tests": 22,
         "ci": True,
         "stack": ["Python", "GitHub Actions", "SDMX"],
         "features": [
             "Runs daily but only visits a source when new data is due, so most days it makes no requests at all.",
             "Reads robots.txt, names itself honestly, backs off when refused and never tries to get past a bot check.",
             "Refuses data that fails its checks, and stops rather than misreading a page whose columns change.",
+            "Works out what filling up costs in any town, and publishes the latest prices as a JSON feed.",
             "Handles real-world mess: a price list reissued the next day and a review that came four days late.",
         ],
         "how": [
@@ -771,14 +772,14 @@ PROJECTS = [
             "isn't signed, so anyone who learns the URL can post \"paid\"; it can get lost while the server is down; "
             "customers tap Pay twice; and prompts get abandoned. Each of those costs a small business money or a customer."
         ),
-        "proof": "41 tests against a fake Daraja, including Safaricom's own password example, and CI on Node 22 and 24 that pays through the demo",
-        "tests": 41,
+        "proof": "45 tests against a fake Daraja, including Safaricom's own password example, and CI on Node 22 and 24 that pays through the demo",
+        "tests": 45,
         "ci": True,
         "stack": ["TypeScript", "Node.js", "SQLite"],
         "features": [
             "A secret callback URL, with a forged \"paid\" held for review when Daraja's status query disagrees.",
             "Each payment settles exactly once, so duplicate callbacks and callbacks racing a status query do no harm.",
-            "Lost callbacks settled by status query, abandoned prompts timed out, and retries made safe with idempotency keys.",
+            "Lost callbacks settled by status query, abandoned prompts timed out, and retries made safe with idempotency keys. A push that got no answer is held for review, never called unpaid.",
             "A limit of five requests a minute per address and one open prompt per phone, so the checkout can't be used to spam strangers.",
         ],
         "how": [
@@ -830,14 +831,14 @@ PROJECTS = [
             "and they bunch up: three CATs in one week is normal. The app answers three questions at a glance: what's next, "
             "what's late, and which week is going to be hard."
         ),
-        "proof": "45 tests on the JVM with Robolectric, from the scheduling rules to the whole app driven through its screens, plus Android lint and an R8 release build on every push",
-        "tests": 45,
+        "proof": "48 tests on the JVM with Robolectric, from the scheduling rules to the whole app driven through its screens, plus Android lint and an R8 release build on every push",
+        "tests": 48,
         "ci": True,
         "stack": ["Kotlin", "Jetpack Compose", "Room", "WorkManager"],
         "features": [
             "Groups deadlines into overdue, today, tomorrow, the next 7 days and later, with countdowns like \"in 2 days 4 h\".",
             "Shows the next two weeks as a bar per day and warns when three deadlines fall within three days.",
-            "Reminds a day and three hours before; finishing, moving or deleting a deadline updates its reminders.",
+            "Reminds a day and three hours before, with a Mark done button on the reminder; finishing, moving or deleting a deadline updates its reminders.",
             "Colours each unit next to its code, undoes deletes, and works in light and dark themes.",
         ],
         "how": [
@@ -889,8 +890,8 @@ PROJECTS = [
             "should hold or which items are running out. A till has to be quick for the cashier and hard to cheat: one "
             "M-Pesa SMS shown twice, a price changed mid-sale or a cashier giving refunds are exactly what goes wrong."
         ),
-        "proof": "84 tests on Linux and Windows, from VAT arithmetic to the whole web app driven in memory, then the published app is started and signed in to",
-        "tests": 84,
+        "proof": "88 tests on Linux and Windows, from VAT arithmetic to the whole web app driven in memory, then the published app is started and signed in to",
+        "tests": 88,
         "ci": True,
         "stack": ["C#", "ASP.NET Core", "Razor Pages", "SQLite"],
         "features": [
@@ -898,6 +899,7 @@ PROJECTS = [
             "VAT taken out of VAT-inclusive prices for standard, zero-rated and exempt goods, agreeing with the receipts to the cent.",
             "Stock checked at scanning and again at payment, deliveries and counts recorded, and low stock flagged.",
             "PIN sign-in with lockout, cashier and manager roles enforced in the business layer, and an audit log of every sensitive change.",
+            "One-tap backup of the whole shop, checked before it's handed over, even in the middle of a sale.",
         ],
         "how": [
             ("Core", "A class library holds every rule: staff, catalogue, till, refunds and reports, each operation one SQLite transaction."),
@@ -952,8 +954,8 @@ PROJECTS = [
             "A small chat server on the local network keeps working offline, and building one is the best way to meet what "
             "real servers deal with: many clients at once, slow ones, abusive ones and ones that vanish."
         ),
-        "proof": "59 tests through real sockets, on Java 21 and 25 on Linux and Java 21 on Windows, then two clients talk through a real server",
-        "tests": 59,
+        "proof": "61 tests through real sockets, on Java 21 and 25 on Linux and Java 21 on Windows, then two clients talk through a real server",
+        "tests": 61,
         "ci": True,
         "stack": ["Java", "TCP and UDP sockets", "Virtual threads", "JUnit"],
         "features": [
@@ -1067,15 +1069,16 @@ PROJECTS = [
             "A TV is used from across the room with five buttons. Every screen had to work with arrow keys alone, "
             "and the app I open most had to be one press away."
         ),
-        "proof": "GitHub Actions builds an APK on every push",
+        "proof": "Tests and an APK built by GitHub Actions on every push",
         "tests": None,
         "ci": True,
         "stack": ["Kotlin", "Jetpack Compose for TV", "GitHub Actions"],
         "features": [
             "Registers as the TV's default home screen, so it fully replaces the stock launcher.",
-            "Long-press menus to open, pin, inspect or uninstall any app, all reachable with arrow keys.",
+            "Long-press menus to open, pin, reorder, hide, inspect or uninstall any app, all reachable with arrow keys.",
             "Six background themes and adjustable tile sizes.",
-            "GitHub Actions builds a fresh APK on every push, installed on the TV over the network with ADB.",
+            "Home always comes back to the home screen, Back never closes it, and new apps appear by themselves.",
+            "GitHub Actions tests it and builds a fresh APK on every push, installed on the TV over the network with ADB.",
         ],
         "how": [
             ("Data", "A repository class lists installed apps, loads their icons and reads usage stats once Usage Access is granted."),
@@ -1105,32 +1108,42 @@ PROJECTS = [
         "oneliner": "A web chat that answers booking, pricing and refund questions for a small service business.",
         "summary": (
             "A support assistant for a small service business. It answers questions about bookings, pricing, "
-            "refunds and consultations through a simple web chat, and it can take a booking when a customer types a date."
+            "refunds and consultations through a simple web chat, and it holds a short conversation to take a booking: it asks for a date, understands the answer and refuses one that can't be right."
         ),
         "why": (
             "Most questions a small business gets are the same ten questions. Answering them instantly frees "
             "people for the ones that need a person."
         ),
-        "proof": "Small JSON API another front end can reuse",
+        "proof": "15 tests, from reading dates to the server's limits, run in CI on Node 20, 22 and 24",
         "tests": None,
-        "ci": False,
-        "stack": ["Node.js", "Express", "JavaScript"],
+        "ci": True,
+        "stack": ["Node.js", "Express", "JavaScript", "node:test"],
         "features": [
             "Whole-word matching, so \"hi\" doesn't fire inside words like \"this\" or \"shipping\".",
-            "A booking flow that picks up a date written as YYYY-MM-DD.",
-            "Replies are rendered as plain text, so nothing a user types can run as code on the page.",
+            "Reads dates the way people write them: 24 December, 24/12/2026, tomorrow or next Friday.",
+            "Replies are rendered as plain text, so nothing a user types can run as code on the page, backed by a content security policy and a rate limit.",
+            "The server keeps nothing between messages, so it can restart without anyone losing their place.",
         ],
-        "how": [],
+        "how": [
+            ("Rules", "Each topic is a list of words and an answer, checked in order, so the more specific question wins."),
+            ("Conversation", "The answer says what the bot is waiting for, and the page sends that back with the next message."),
+            ("Dates", "Dates are plain calendar days, and today is worked out in Nairobi time wherever the server runs."),
+        ],
         "sample": (
-            "POST /message\n"
-            "{ \"message\": \"I want to book on 2026-12-24\" }\n"
-            "\n"
-            "{ \"reply\": \"Great! I have noted your booking for 2026-12-24. ...\" }"
+            "You:      I want to book an appointment\n"
+            "Support:  What date would you like for your booking?\n"
+            "You:      31/02/2027\n"
+            "Support:  That date isn't in the calendar. What other date would suit you?\n"
+            "You:      24 January\n"
+            "Support:  Thank you. I've noted your booking for Sunday 24 January 2027."
         ),
         "image": None,
         "image_alt": "",
         "practised": [],
-        "limits": [],
+        "limits": [
+            "A demo of the conversation: bookings aren't saved, and the contact details are placeholders.",
+            "It follows rules rather than a language model, so it only knows the topics it was given.",
+        ],
         "links": [("Read the code", "https://github.com/LEONARD-CCNA/JAVASCRIPT")],
     },
 ]
